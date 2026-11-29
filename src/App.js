@@ -67,6 +67,77 @@ const toAbsoluteUrl = (path) => new URL(path, SITE_URL).toString();
 // Article content shared by the interactive site and static page generation.
 export const BLOG_POSTS = [
   {
+    id: 23,
+    title: "長輩每天蛋白質吃夠了嗎？雞蛋、清淡飲食迷思與外食份量表",
+    excerpt: "呂承諺教練整理長者蛋白質攝取量、雞蛋與膽固醇觀念，以及雞胸肉、無糖豆漿、便當主菜的蛋白質份量表。從三餐吃得夠到循序漸進的肌力訓練，陪長輩與家屬建立有力氣的生活。",
+    date: "2026-11-29",
+    author: "呂承諺 教練",
+    category: "長者飲食與肌力",
+    tags: ["#長者蛋白質", "#銀髮族訓練", "#蛋白質食物", "#桃園肌力訓練"],
+    image: "/senior-protein-meal.webp",
+    imageAlt: "雞蛋、魚肉、雞肉、豆腐與毛豆等蛋白質食物示意，並非單餐建議份量",
+    content: `
+      <p>「我每天都有吃蛋，應該夠了吧？」「爸媽吃得很清淡，怎麼還是沒力氣？」🥚</p><br/>
+      <p>我是 B.S 力線體的呂承諺教練。陪長輩練習坐下站起、提東西和上階梯時，我們除了關心動作，也會提醒大家看看三餐：<strong>有沒有吃到豆、魚、蛋、肉或乳品？整天的食物量夠不夠？</strong>吃得清淡可以很健康，但如果只剩稀飯、麵條和少量青菜，就需要留意營養是否足夠。</p><br/>
+      <p>這篇把長者蛋白質攝取量、雞蛋迷思與常見外食份量整理在一起。你可以和爸媽一起看，從下一餐與一次合適的活動開始，慢慢為生活累積力氣。🌱</p>
+      <p class="text-sm text-gray-400 my-4">本文圖片為飲食情境示意，並非學員紀錄，也不是單餐建議份量。本文提供一般營養教育；疾病相關飲食與個人需求請由醫師、營養師評估。</p>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">📋 長輩一天需要多少蛋白質？先看年齡與健康狀況</h2>
+      <p>依國民健康署《國人膳食營養素參考攝取量》第八版，一般健康成人 19～70 歲，每日蛋白質建議量為<strong>每公斤體重 1.1 公克</strong>；71 歲以上為<strong>每公斤體重 1.2 公克</strong>。</p>
+      <ul class="list-disc list-inside space-y-3 my-4">
+        <li>60 公斤、19～70 歲的健康成人：60 × 1.1＝約 <strong>66 公克／日</strong>。</li>
+        <li>60 公斤、71 歲以上的健康長者：60 × 1.2＝約 <strong>72 公克／日</strong>。</li>
+      </ul>
+      <p>這是一般健康族群的參考建議，並非每個人都適用的最低門檻。規律訓練、正在減重或生病恢復中的需求可能不同，不必直接套用健身選手的高蛋白數字。</p><br/>
+      <p><strong>有慢性腎臟病、腎功能異常、正在透析，或醫師已交代飲食限制的長輩，請先確認個別目標。</strong>不同病況的需求可能相反，不適合自行增加蛋白粉或大量肉類。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🥚 一天兩顆蛋，蛋白質就夠了嗎？</h2>
+      <p>一般大小的雞蛋，一顆約有 6～7 公克蛋白質；兩顆約 12～14 公克。以剛才 60 公斤成人的 66 公克參考量來看，兩顆蛋還不到四分之一。<strong>有吃蛋很好，但還要把其他餐的來源一起算進來。</strong></p><br/>
+      <p>例如早餐有蛋，中午仍可以搭配魚、豆腐或肉類；晚餐也別只剩白飯和青菜。乳品、全穀雜糧等食物也提供部分蛋白質，整天的總量不是只計算肉和蛋。</p>
+      <figure class="my-8"><img src="/protein-food-variety.webp" alt="雞蛋與魚肉、雞胸肉、豆腐等多元蛋白質來源的飲食示意" width="1368" height="768" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px" /><figcaption class="text-sm text-gray-400 mt-3">蛋白質來源可以輪流搭配；圖中食物不代表一次要全部吃完。</figcaption></figure>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🫀 吃蛋會讓膽固醇過高嗎？別只盯著一顆蛋</h2>
+      <p>蛋黃含膽固醇，但血脂也受到整體飲食、遺傳與健康狀況影響。<strong>不能因為身體會自行製造膽固醇，就認為飲食中的膽固醇完全沒有影響。</strong>改善飲食時，也要留意飽和脂肪與整體食物搭配。</p><br/>
+      <p>美國心臟協會的科學建議指出，一般健康者可把每天一顆全蛋納入健康飲食；長者能吃多少，仍須考量血脂與健康狀況。有高血脂、糖尿病或心血管疾病相關風險者，請和醫師、營養師討論，不要把「蛋有營養」理解成越多越好。</p><br/>
+      <p>想補蛋白質，也可以輪流選豆製品、魚肉與較瘦的肉類，不必全靠雞蛋。水煮、蒸煮等料理方式，通常也較容易掌握額外加入的油脂。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🍱 常見外食蛋白質份量對照表</h2>
+      <p><strong>食物重量不等於蛋白質重量。</strong>下表是方便估算的參考，並非每個品牌與店家的檢驗值；包裝食品以手上產品的營養標示為準，便當則會受主菜大小與料理方式影響。</p>
+      <div style="overflow-x:auto;margin:20px 0;border:1px solid #525252;border-radius:12px">
+        <table style="width:100%;border-collapse:collapse;text-align:left;font-size:16px;line-height:1.7">
+          <caption style="padding:12px;text-align:left;font-weight:bold">每份食物大約提供多少蛋白質？</caption>
+          <thead><tr style="background:#303030"><th scope="col" style="padding:12px">食物與份量</th><th scope="col" style="padding:12px">蛋白質</th><th scope="col" style="padding:12px">怎麼看</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="padding:12px">超商即食雞胸肉<br/>一包約 100 公克</th><td style="padding:12px">約 20～25 公克</td><td style="padding:12px">估算值；調味與含水量不同，請看整包標示。</td></tr>
+            <tr style="background:#262626"><th scope="row" style="padding:12px">無糖豆漿<br/>約 190 毫升</th><td style="padding:12px">約 7 公克</td><td style="padding:12px">食物代換參考；濃度與品牌會影響含量。</td></tr>
+            <tr><th scope="row" style="padding:12px">無糖豆漿<br/>約 375 毫升</th><td style="padding:12px">約 14 公克</td><td style="padding:12px">以上列濃度換算；高蛋白配方另看標示。</td></tr>
+            <tr style="background:#262626"><th scope="row" style="padding:12px">茶葉蛋／水煮蛋<br/>一般大小 1 顆</th><td style="padding:12px">約 6～7 公克</td><td style="padding:12px">蛋的大小不同；茶葉蛋也要留意鈉。</td></tr>
+            <tr><th scope="row" style="padding:12px">便當魚肉／瘦肉主菜<br/>熟的可食部約 90～100 公克</th><td style="padding:12px">約 20～25 公克</td><td style="padding:12px">不含骨頭、厚粉衣與醬汁；不是整盒便當的總量。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-gray-400">估算依食物代換概念：豆魚蛋肉類一份約 7 公克蛋白質，肉類熟重約 30～35 公克。雞胸肉與便當數字為概略區間，並非特定超商品牌數值。</p><br/>
+      <p>買超商食品時，先找「<strong>本包裝含幾份</strong>」。例如每份蛋白質 12 公克、整包有 2 份，吃完整包才是 24 公克。豆漿若標示每 100 毫升 3.6 公克，喝 375 毫升就是約 13.5 公克。這些是讀標示的算例，實際請照包裝計算。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🥣 清淡飲食不是問題，少到吃不夠才需要調整</h2>
+      <p>少油、少鹽可以和均衡飲食並存。如果早餐是稀飯配醬瓜，可以試著加蒸蛋或豆腐；午餐吃麵，搭配魚肉、瘦肉或豆製品；晚餐保留主食與蔬菜，也別忘記蛋白質來源。</p><br/>
+      <p>牙口不好時，可選魚肉、嫩豆腐、蒸蛋、煮軟的絞肉等容易咀嚼的料理。豆漿也能提供蛋白質，但不能直接當成牛奶的等量鈣質替代品。若喝水或進食經常嗆咳，請先評估吞嚥狀況，不要只把食物打碎就當作安全。</p><br/>
+      <p>可以把蛋白質食物分配到三餐，減少「早餐幾乎沒有、晚上一次補很多」的情形。同時吃夠總熱量，保留全穀雜糧、蔬果與適量油脂，不必把整餐都換成肉。</p>
+      <figure class="my-8"><img src="/senior-balanced-meal.webp" alt="長者一起享用包含主食、蔬菜及蛋白質食物的共餐情境示意" width="1368" height="768" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px" /><figcaption class="text-sm text-gray-400 mt-3">和家人一起檢視三餐，比只要求長輩「多吃一點」更具體。人物與餐點為情境示意。</figcaption></figure>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">💪 想維持肌力或減脂，也要把吃與動一起安排</h2>
+      <p>長期營養不足可能影響肌肉與身體功能，但肌少症與疲勞的原因不只有蛋白質不足。<strong>如果長輩體重不明原因下降、走路明顯變慢或持續無力，應先就醫評估，別只靠多吃蛋處理。</strong></p><br/>
+      <p>需要減重的人，也不建議只吃青菜水果。足夠蛋白質搭配適當肌力訓練，有助於減重時維持肌肉；但仍要看總熱量與整體飲食，不能保證只減脂肪，更不是蛋白質吃再多都不會胖。長輩是否需要減重，尤其應先確認營養與健康狀況。</p><br/>
+      <p>訓練可以從能控制的坐站、推、拉與行走開始，再依能力逐步調整。不是吃了蛋白質就一定長肌肉，也不需要一開始就扛很重；讓飲食與活動成為能持續的日常，才是我們想陪你建立的習慣。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🌱 桃園銀髮族訓練：陪爸媽從合適的第一步開始</h2>
+      <p>你可以先和爸媽做兩件事：記下兩三天實際吃了什麼，以及最想改善的生活活動，例如起身、提菜或上樓梯。飲食需求交由營養師協助確認；我們的教練則會依身體狀況與訓練經驗，討論適合的肌力練習。</p><br/>
+      <p>還不熟悉訓練，可以先閱讀<a href="/articles/senior-home-leg-strength-exercises" class="text-orange-400 underline">長輩居家練腿的三個動作</a>，或看看<a href="/articles/senior-personal-strength-training" class="text-orange-400 underline">長者私人一對一訓練怎麼開始</a>。我們位於桃園的健身工作室，也歡迎子女陪爸媽一起詢問。</p><br/>
+      <p><strong>團體課程限 65 歲以下，超過 65 歲請洽私人一對一訓練。</strong>可先查看<a href="/#schedule" class="text-orange-400 underline">課程方式與費用</a>，再確認交通與時間是否方便。</p><br/>
+      <p>💬 <a href="https://line.me/ti/p/~rockon12319" class="text-orange-400 underline">加入 LINE，私訊「長輩訓練」</a><br/>請傳送想體驗的課程、年齡、居住地區與方便時段，教練會協助確認適合的課程。<br/>📍 B.S 力線體｜桃園市桃園區壽星街 60 號<br/>☎️ <a href="tel:0936624385" class="text-orange-400 underline">0936-624-385</a>｜<a href="/#location" class="text-orange-400 underline">地址與交通資訊</a></p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">參考資料</h2>
+      <ul class="list-disc list-inside space-y-3 my-4 text-sm text-gray-400">
+        <li><a href="https://health99.hpa.gov.tw/storage/files/materials/22384.pdf" target="_blank" rel="noopener noreferrer" class="underline">國民健康署：國人膳食營養素參考攝取量第八版</a>（蛋白質建議量）。</li>
+        <li><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=127&amp;pid=13140" target="_blank" rel="noopener noreferrer" class="underline">國民健康署：長者蛋白質攝取與腎功能提醒</a>。</li>
+        <li><a href="https://professional.heart.org/en/science-news/dietary-cholesterol-and-cardiovascular-risk/top-things-to-know" target="_blank" rel="noopener noreferrer" class="underline">美國心臟協會：膳食膽固醇與心血管風險科學建議</a>。</li>
+        <li><a href="https://health3.ntuh.gov.tw/News_PDF_Content/136/1509" target="_blank" rel="noopener noreferrer" class="underline">臺大醫院：認識蛋白質及食物份量代換</a>（食物份量估算）。</li>
+      </ul>
+    `,
+  },
+  {
     id: 22,
     title: "肌力與體能不只練槓鈴：從爆發力訓練到運動專項轉換",
     excerpt: "桃園 B.S 力線體陳麒舜教練用現場影片分享肌力與體能怎麼練。從負重行走、藥球砸地、跳箱到能量系統訓練，看看如何依目標選動作，把力量用在球場起步、爬坡和提菜回家。",

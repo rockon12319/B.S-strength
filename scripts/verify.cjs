@@ -12,7 +12,7 @@ const read = (route) => fs.readFileSync(path.join(root, "build", route === "/" ?
 const doc = (route) => new JSDOM(read(route)).window.document;
 const config = require("../vercel.json");
 const sitemap = fs.readFileSync(path.join(root, "build/sitemap.xml"), "utf8");
-assert.equal(BLOG_POSTS.length, 22);
+assert.equal(BLOG_POSTS.length, 23);
 const qizhiPost = BLOG_POSTS.find((p) => p.id === 21);
 assert.equal(qizhiPost.author, "陳麒智 教練");
 assert.equal(qizhiPost.date, "2026-10-23");
