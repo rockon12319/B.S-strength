@@ -1546,7 +1546,7 @@ const HomePageContent = ({ scrollToSection }) => {
     <>
       <section
         id="home"
-        className="relative min-h-[100svh] flex items-center justify-center overflow-hidden"
+        className="relative min-h-[70svh] flex items-center justify-center overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
           <img
@@ -1563,61 +1563,51 @@ const HomePageContent = ({ scrollToSection }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/60"></div>
         </div>
 
-        <div className="container mx-auto px-4 pt-28 pb-12 md:pt-32 md:pb-16 z-10 relative text-center md:text-left flex flex-col justify-center">
-          <div className="md:max-w-3xl mt-auto mb-auto">
-            <div className="text-orange-500 font-bold tracking-widest mb-4 text-sm md:text-base">
-              桃園專業肌力與體能訓練工作室
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-5 tracking-tight">
-              桃園肌力訓練<br />與私人教練
+        <div className="container mx-auto px-5 pt-32 pb-14 md:pt-40 md:pb-24 z-10 relative">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-orange-200 font-bold tracking-wide">B.S 力線體｜桃園健身工作室</p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight">
+              肌力訓練<br /><span className="text-orange-300">私人教練與小班團課</span>
             </h1>
-            <p className="text-xl md:text-2xl font-bold text-white mb-5 leading-relaxed">不論幾歲，都能開始<br className="sm:hidden" />累積自己的<span className="text-orange-400 whitespace-nowrap">肌力儲蓄</span></p>
-            <p className="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed max-w-2xl">
-              從新手到銀髮族，依照個人狀況安排肌力訓練。五位教練提供私人一對一與肌力團體課，陪你循序累積力量。
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3">
-              <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-700 hover:bg-green-800 px-7 py-4 text-white text-lg font-bold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-                <MessageCircle size={22} aria-hidden="true" /> 加 LINE 預約體驗
+            <p className="mt-5 text-lg md:text-xl text-white leading-relaxed">從新手到銀髮族，跟著教練累積自己的肌力儲蓄。</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide" className="inline-flex items-center gap-2 rounded-xl bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-bold">
+                <MessageCircle size={20} aria-hidden="true" />加 LINE 預約體驗
               </a>
-              <a href="/#schedule" className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 bg-neutral-900/50 hover:bg-neutral-800 px-7 py-4 text-white font-semibold">
-                查看課表與費用 <ArrowRight size={18} aria-hidden="true" />
+              <a href="/#schedule" className="inline-flex items-center gap-2 rounded-xl border border-white/50 bg-neutral-900/60 hover:bg-neutral-800 px-5 py-3 text-white font-semibold">
+                課表與費用 <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
-            <a href="/#senior-training" className="mt-5 inline-flex items-center gap-2 py-3 text-base font-bold text-orange-200 underline underline-offset-4 hover:text-white">替爸媽了解長輩訓練 <ArrowRight size={18} aria-hidden="true" /></a>
-            <BookingGuide id="hero-booking-guide" />
+            <p id="hero-booking-guide" className="mt-3 text-sm text-gray-200">加好友後，傳送想上的課程、年齡、居住地區與方便時段。</p>
+            <a href="/#location" className="mt-2 inline-flex items-center gap-2 py-2 text-sm text-white underline underline-offset-4"><MapPin size={16} aria-hidden="true" />桃園市桃園區壽星街 60 號 · 地圖與停車</a>
           </div>
-
         </div>
       </section>
 
-      <section id="senior-training" aria-labelledby="senior-heading" className="py-16 md:py-20 bg-neutral-900 border-b border-neutral-800">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-8 items-start">
-            <div className="rounded-2xl bg-neutral-800 border border-orange-500/30 p-6 md:p-8">
-              <p className="text-orange-300 font-bold mb-3">給長輩，也給想陪爸媽開始的你</p>
-              <h2 id="senior-heading" className="text-2xl md:text-3xl font-bold text-white leading-relaxed mb-4">想替爸媽詢問銀髮肌力訓練？<br />先和教練聊聊適合的起點</h2>
-              <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-4">可以由子女先透過 LINE 詢問，告訴我們長輩的年齡、目前活動情形、想改善的日常需求與方便時段，教練會協助確認適合的課程安排。</p>
-              <p className="text-orange-200 text-base leading-relaxed rounded-xl bg-neutral-900/70 p-4 mb-5">團體課程限 65 歲以下，超過 65 歲請洽私人一對一訓練。包含長者肌力班在內皆適用；需要較多個別協助的學員，也可先討論一對一安排。</p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 rounded-xl px-5 py-4 font-bold text-white"><MessageCircle size={20} aria-hidden="true" />替自己或爸媽詢問課程</a>
-                <a href="/#schedule" className="inline-flex items-center justify-center rounded-xl border border-neutral-500 px-5 py-4 font-bold text-white hover:bg-neutral-700">查看課程費用</a>
+      <section id="senior-training" aria-labelledby="senior-heading" className="scroll-mt-20 bg-neutral-900 px-4 py-8 md:py-12">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="senior-heading" className="text-2xl font-bold mb-4">第一次來上課？</h2>
+          <div className="rounded-2xl border border-neutral-700 bg-neutral-800 divide-y divide-neutral-700">
+            <details className="group px-5 md:px-6">
+              <summary className="flex items-center justify-between gap-3 py-5 cursor-pointer font-bold text-white">替爸媽選課 <ChevronDown size={20} aria-hidden="true" className="text-orange-300 group-open:rotate-180" /></summary>
+              <div className="pb-5 space-y-3 leading-relaxed text-gray-200">
+                <p>可以由家人先詢問。告訴教練爸媽平常的活動情形，以及最想改善的事，例如從椅子起身或提菜回家。</p>
+                <p>團體課程限 65 歲以下，包含長者肌力班。超過 65 歲請洽私人一對一訓練。</p>
+                <div className="flex flex-wrap gap-x-5 gap-y-2 text-orange-300 underline underline-offset-4">
+                  <a href="/articles/senior-personal-strength-training">看長者上課影片</a>
+                  <a href="/articles/taoyuan-personal-training-benefits">了解私人一對一</a>
+                  <a href="/articles/senior-home-chair-stand-training">長輩居家練習</a>
+                </div>
               </div>
-            </div>
-            <div className="p-2 md:p-4">
-              <h3 className="text-xl font-bold text-white mb-5">從詢問到體驗，怎麼開始？</h3>
-              <ol className="space-y-5 text-base md:text-lg leading-relaxed text-gray-300 list-decimal pl-6">
-                <li><strong className="text-white">先傳需求：</strong>加 LINE 後傳送想體驗的課程、年齡、居住地區與方便時段；有需要注意的活動限制，也請先告訴教練。</li>
-                <li><strong className="text-white">確認課程與交通：</strong>與教練確認適合的上課方式、費用和可安排時間，再評估往返是否方便。</li>
-                <li><strong className="text-white">約好再到店：</strong>確認預約後，依約定時間前來；教練會了解狀況，依個人能力安排體驗內容。</li>
+            </details>
+            <details className="group px-5 md:px-6">
+              <summary className="flex items-center justify-between gap-3 py-5 cursor-pointer font-bold text-white">體驗預約流程 <ChevronDown size={20} aria-hidden="true" className="text-orange-300 group-open:rotate-180" /></summary>
+              <ol className="list-decimal pl-6 pb-5 space-y-3 text-gray-200 leading-relaxed">
+                <li><a href="https://line.me/ti/p/~rockon12319" className="text-orange-300 underline underline-offset-4" target="_blank" rel="noopener noreferrer">加 LINE 告訴教練你的需求</a>，若有活動限制也請一起告知。</li>
+                <li>和教練確認<a href="/#schedule" className="text-orange-300 underline underline-offset-4">課程費用</a>與可約時段，先看<a href="/#location" className="text-orange-300 underline underline-offset-4">交通與停車資訊</a>，評估往返是否方便。</li>
+                <li>雙方確認預約後，依約到店。教練會依你的經驗與能力安排體驗。</li>
               </ol>
-              <p className="mt-6 text-base text-gray-300 leading-relaxed"><MapPin size={18} className="inline mr-1 text-orange-400" aria-hidden="true" />桃園市桃園區壽星街 60 號。從其他地區過來也歡迎先詢問，並<a href="/#location" className="text-orange-300 underline underline-offset-4">確認交通是否方便、查看地圖與停車資訊</a>。</p>
-              <div className="mt-6 space-y-3 text-base">
-                <a href="/articles/senior-personal-strength-training" className="block py-2 text-orange-300 underline underline-offset-4">先看：長者私人一對一訓練與上課影片</a>
-                <a href="/articles/taoyuan-personal-training-benefits" className="block py-2 text-orange-300 underline underline-offset-4">了解：私人一對一如何配合不同需求</a>
-                <a href="/articles/senior-home-chair-stand-training" className="block py-2 text-orange-300 underline underline-offset-4">延伸閱讀：長者居家訓練，從椅子坐站開始</a>
-              </div>
-            </div>
+            </details>
           </div>
         </div>
       </section>
