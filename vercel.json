@@ -5,6 +5,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "article", "value": "24" }], "destination": "/articles/adult-cpr-aed-senior-strength-training", "permanent": true },
     { "source": "/", "has": [{ "type": "query", "key": "article", "value": "23" }], "destination": "/articles/senior-protein-intake-food-guide", "permanent": true },
     { "source": "/", "has": [{ "type": "query", "key": "article", "value": "22" }], "destination": "/articles/strength-conditioning-combat-to-daily-life", "permanent": true },
     { "source": "/", "has": [{ "type": "query", "key": "article", "value": "21" }], "destination": "/articles/powerlifting-experience-progressive-strength-training", "permanent": true },
