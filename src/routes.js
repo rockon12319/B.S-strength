@@ -1,4 +1,5 @@
 export const ARTICLE_SLUGS = {
+  24: "adult-cpr-aed-senior-strength-training",
   23: "senior-protein-intake-food-guide",
   22: "strength-conditioning-combat-to-daily-life",
   21: "powerlifting-experience-progressive-strength-training",

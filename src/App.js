@@ -67,6 +67,40 @@ const toAbsoluteUrl = (path) => new URL(path, SITE_URL).toString();
 // Article content shared by the interactive site and static page generation.
 export const BLOG_POSTS = [
   {
+    id: 24,
+    title: "成人突然倒下，何時要做 CPR、用 AED？桃園 B.S 力線體教練演練紀錄",
+    excerpt: "B.S 力線體團隊用演練影片和兩張圖卡，說明成人無反應時如何打 119、辨認異常喘息、開始胸外按壓及使用 AED。陪爸媽來桃園上銀髮肌力課，也可以先認識館內的 AED。",
+    date: "2026-12-02",
+    author: "B.S力線體團隊",
+    category: "訓練環境與急救",
+    tags: ["#成人CPR", "#AED", "#桃園健身房", "#長者肌力訓練"],
+    image: "/studio-aed.jpg",
+    imageAlt: "B.S 力線體館內的 AED 設備櫃、紅色心形閃電標示及急救流程海報",
+    videoId: "mabam9wnmYw",
+    videoPosterFit: "contain",
+    videoCaption: "這次換教練當學生，一起練習呼救分工、胸外按壓和操作 AED。",
+    content: `
+      <p>「你幫忙打 119、開擴音，你去拿 AED！」🚑 這次在 B.S 力線體，換教練們當學生。我們輪流練胸外按壓，也練習看著一位夥伴，把任務明確交給他。萬一有人突然倒下，一個人可以留在身邊施救，同時有人接通 119、有人把設備帶過來。</p><br/>
+      <p><strong>成人叫不醒，而且沒有正常呼吸，或只剩偶爾抽氣般的喘息，就要立即開始胸外按壓。請旁人打 119、拿 AED，不用等設備到場才按壓。</strong>以下兩張圖卡，讓你跟家人一起記住當下能做的事。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">📞 有人倒下，怎麼判斷要不要求救？</h2>
+      <p>先看周圍是否安全，再靠近、輕拍對方雙肩，大聲呼喚。<strong>沒有反應就求救</strong>。指定旁人打 119、開擴音，再請另一人拿 AED。若只有你和手機，就自己打 119 開擴音，留在患者身旁，照派遣員指示做。</p><br/>
+      <p>迅速看胸口有沒有規律起伏，判斷呼吸最多用 10 秒。若叫不醒但仍有正常呼吸，留在身旁，持續觀察並等候救護人員。若沒有正常呼吸，或只有斷斷續續的喘息，立即按壓；拿不準時，直接向 119 描述你看到的樣子。</p>
+      <figure class="my-6"><a href="/adult-cpr-call-119.png"><img src="/adult-cpr-call-119.png" width="1080" height="1920" loading="lazy" alt="成人急救圖卡一：先確認環境安全、拍肩呼喚，無反應就打 119 開擴音，請人拿 AED 並確認呼吸。" style="display:block;width:100%;max-width:480px;height:auto;margin:auto" /></a><figcaption class="mt-2 text-center text-gray-300">圖一｜確認反應、呼救、看呼吸。點圖可看大圖。</figcaption></figure>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">❤️ 成人胸外按壓，手要放哪裡？</h2>
+      <p>讓患者仰躺在平坦堅硬的表面，跪在身旁。一手掌根放在<strong>胸部中央、胸骨下半部</strong>，另一手疊上。肩膀對準雙手，手肘伸直，垂直向下按。成人每分鐘按 <strong>100～120 下，深約 5～6 公分</strong>。每一下都讓胸口完全回彈，盡量縮短中斷時間。</p><br/>
+      <p>若不熟悉人工呼吸，可以持續做胸外按壓。若旁邊有人會按壓，可以約每兩分鐘迅速換手。打電話的人保持擴音，讓施救者聽得到 119 的指示。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">⚡ AED 拿來了，下一步怎麼做？</h2>
+      <p>AED 是自動體外心臟電擊去顫器。到場就開機，露出患者胸部，依電極貼片上的圖示貼好。有兩人時，一人操作 AED，另一人盡量持續按壓。聽到「分析心律」時，大聲提醒大家離開，確認沒有人碰到患者。</p><br/>
+      <p>若 AED 建議電擊，確認所有人都離開患者後，依機器語音操作。<strong>電擊完成，或機器提示不需電擊，都要立即恢復按壓</strong>，繼續聽從提示，直到患者恢復正常呼吸或救護人員接手。恢復正常呼吸後仍要守在身邊觀察，讓貼片留在原位。</p>
+      <figure class="my-6"><a href="/adult-cpr-use-aed.png"><img src="/adult-cpr-use-aed.png" width="1080" height="1920" loading="lazy" alt="成人急救圖卡二：無反應且無正常呼吸時按壓胸部中央；AED 分析與電擊時所有人離開，之後依提示立即恢復按壓。" style="display:block;width:100%;max-width:480px;height:auto;margin:auto" /></a><figcaption class="mt-2 text-center text-gray-300">圖二｜胸外按壓與 AED 操作。點圖可看大圖。</figcaption></figure>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">📍 陪爸媽來做長者肌力訓練，先一起認識環境</h2>
+      <p><strong>B.S 力線體室內設有 AED。</strong>第一次陪爸媽來，可以請教練帶你認一認照片裡的紅色 AED 標誌和設備櫃。到時若由你負責打 119，可以直接報「桃園市桃園區壽星街 60 號」，再告訴派遣員患者有沒有反應、呼吸看起來如何。</p><br/>
+      <p>平常上課，我們看的是長輩能不能穩穩站起來、今天的重量是否合適。練習急救，則是希望需要幫忙的時候，每個人都知道自己能做哪一步。想先看看爸媽實際會怎麼練，可以看<a class="text-orange-300 underline" href="/articles/senior-personal-strength-training">長者一對一訓練影片</a>。若正在安排第一次體驗，也歡迎<a class="text-orange-300 underline" href="https://line.me/ti/p/~rockon12319">加 LINE 詢問長者訓練</a>。🤝</p><br/>
+      <p>本文整理成人民眾急救流程。現場請依 119 派遣員及 AED 語音指示操作。想練熟手的位置和力道，建議參加有假人實作的急救課程。</p>
+      <p class="mt-4"><a class="text-orange-300 underline" href="https://dep.mohw.gov.tw/doma/dl-13882-22bd0839-e9ad-45b6-8665-1bdd2344446a.html">衛生福利部｜民眾版心肺復甦術參考指引</a> · <a class="text-orange-300 underline" href="https://www.nfa.gov.tw/cht/index.php?article_id=905&amp;code=list&amp;flag=detail&amp;ids=21">內政部消防署｜民眾版成人心肺復甦術</a></p>
+    `,
+  },
+  {
     id: 23,
     title: "長輩每天蛋白質吃夠了嗎？雞蛋、清淡飲食迷思與外食份量表",
     excerpt: "呂承諺教練整理長者蛋白質攝取量、雞蛋與膽固醇觀念，以及雞胸肉、無糖豆漿、便當主菜的蛋白質份量表。從三餐吃得夠到循序漸進的肌力訓練，陪長輩與家屬建立有力氣的生活。",
