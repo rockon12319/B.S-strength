@@ -609,6 +609,7 @@ export const BLOG_POSTS = [
       <p>如果您正在尋找願意陪長輩循序練習的<strong>桃園健身房</strong>，歡迎到 <strong>B.S 力線體（bs-strength）</strong>，與呂承諺教練討論銀髮族訓練需求。可先<a href="/#team" class="text-orange-400 underline">認識教練團隊</a>、查看<a href="/#schedule" class="text-orange-400 underline">私人教練與團體課程</a>，或透過 LINE 詢問適合的起點。</p>
       <br/>
       <p>延伸閱讀：<a href="/articles/senior-strength-training-safety" class="text-orange-400 underline">長輩肌力訓練的安全觀念</a>。</p>
+      <p>想看看長輩實際怎麼上課？這裡有<a href="/articles/senior-personal-strength-training" class="text-orange-400 underline">承諺教練的一對一長者訓練影片</a>。</p>
     `,
   },
   {
