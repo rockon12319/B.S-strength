@@ -68,12 +68,12 @@ const toAbsoluteUrl = (path) => new URL(path, SITE_URL).toString();
 export const BLOG_POSTS = [
   {
     id: 25,
-    title: "肌力訓練不只是為了好看，而是讓日常生活更輕鬆",
-    excerpt: "呂承諺教練分享如何透過深蹲、硬舉、肩推與負重行走，累積日常生活需要的肌力，讓起身、搬重物和提菜更有餘裕。認識桃園肌力訓練與適合新手及長者的訓練方向。",
+    title: "怪獸訓練系統｜肌力訓練不只是為了好看，而是讓日常生活更輕鬆",
+    excerpt: "在桃園 B.S 力線體，具備怪獸訓練 C 級肌力與體能教練認證的呂承諺，分享怪獸訓練系統如何透過深蹲、硬舉、肩推與負重行走，循序累積儲備力量，讓起身、搬重物與提菜更輕鬆。",
     date: "2026-12-28",
     author: "呂承諺 教練",
     category: "肌力訓練",
-    tags: ["#桃園肌力訓練", "#桃園健身工作室", "#日常生活肌力", "#長者肌力訓練"],
+    tags: ["#怪獸訓練", "#怪獸訓練系統", "#怪獸C級", "#桃園肌力訓練", "#桃園健身工作室", "#長者肌力訓練"],
     image: "/chengyan-daily-strength.jpg",
     imageAlt: "桃園 B.S 力線體學員在深蹲架內練習槓鈴深蹲，教練在旁觀察",
     content: `
@@ -81,6 +81,10 @@ export const BLOG_POSTS = [
       <p>你是否發現，生活中一些原本很平常的小事，現在開始變得吃力了？</p><br/>
       <p>蹲下上廁所後需要扶著東西才能站起來、搬起地上的重物時覺得費力、想把東西放到高處卻沒有足夠的力量，甚至只是買完菜提著走回家，都比以前更容易疲累。</p><br/>
       <p>這些看似簡單的生活動作，其實都需要身體具備足夠的肌力、穩定性與動作控制能力。</p><br/>
+      <p>我是桃園 B.S 力線體的<a href="/#team" class="text-orange-400 underline">呂承諺教練</a>，具備<strong>怪獸訓練 C 級肌力與體能教練認證</strong>。我想透過這篇文章分享，如何把怪獸訓練系統的理念，帶進每個人的日常生活。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🦍 怪獸訓練系統：讓每個人都有機會變得更強壯</h2>
+      <p><a href="https://www.monstertraining.com.tw/brand-story/" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">怪獸訓練</a>由何立安博士帶領，以科學化肌力與體能訓練為核心，重視透過長期、有計畫的訓練提升身體能力。對我來說，這套理念最有價值的地方，不只是幫助運動員突破成績，而是讓一般人、運動新手與長輩，都有機會變得更強壯。</p><br/>
+      <p>在 B.S 力線體，我們以自由重量訓練為主，從學員目前能控制的動作與負荷開始，依能力逐步調整阻力、訓練量與休息。<strong>不是每堂課都要挑戰大重量，而是讓身體經過反覆練習與恢復，一點一點累積力量。</strong></p><br/>
       <h2 class="text-xl font-bold text-orange-500 mb-2">🏋️ 健身房裡的動作，其實每天都在使用</h2>
       <p>許多常見的肌力訓練動作，都能對應到我們日常生活中的需求：</p>
       <ul class="list-disc list-inside space-y-3 my-4">
@@ -93,6 +97,7 @@ export const BLOG_POSTS = [
       <h2 class="text-xl font-bold text-orange-500 mb-2">💪 讓原本吃力的事情，變成有餘裕的事情</h2>
       <p>假設今天要提著五公斤的菜走回家，對於肌力不足的人來說，可能已經是一件相當費力的事。</p><br/>
       <p>但當肌力與負重行走能力逐漸提升，同樣五公斤的重量，就可能不再需要花費那麼多力氣去完成。</p><br/>
+      <p>這正是怪獸訓練系統提到的<strong>「儲備力量」</strong>概念：當身體能發揮的力量提升，同一個任務占用的力量比例就可能下降。我們要練的不是只有今天剛好用得上的力量，而是面對未來不同生活挑戰時，還有多一點可以運用的餘裕。可參考<a href="https://www.monstertraining.com.tw/2017/02/01/4405/" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">怪獸訓練：最大肌力與儲備力量</a>。</p><br/>
       <p><strong>生活中的重量不一定會變輕，但我們可以讓自己的身體變得更強壯。</strong></p><br/>
       <p>這也是肌力訓練的價值，尤其對中高齡族群而言，保有足夠的肌力，有助於維持日常活動能力與生活自主性。</p><br/>
       <h2 class="text-xl font-bold text-orange-500 mb-2">🌱 從現在的能力開始，為未來累積肌力</h2>
@@ -100,7 +105,7 @@ export const BLOG_POSTS = [
       <p>我們希望透過訓練，讓你不只在健身房裡變強，也能在生活中感受到力量帶來的改變。</p><br/>
       <p><strong>練出肌力，是為了讓自己有能力過想要的生活。</strong></p><br/>
       <p>📍 B.S 力線體｜桃園肌力與體能訓練工作室</p><br/>
-      <p>歡迎新手及有肌力訓練需求的朋友，與教練討論適合自己的課程。<a href="/articles/senior-personal-strength-training" class="text-orange-400 underline">認識長者一對一肌力訓練</a>｜<a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">LINE 諮詢</a></p><br/>
+      <p>如果你在桃園想找具有怪獸訓練背景的肌力教練，無論是剛開始運動、希望改善日常活動能力，還是想陪長輩一起變得更有力，都歡迎與承諺教練討論適合自己的課程。<a href="/articles/senior-personal-strength-training" class="text-orange-400 underline">認識長者一對一肌力訓練</a>｜<a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">LINE 諮詢</a></p><br/>
       <p class="text-sm text-gray-400">延伸參考：<a href="https://www.nia.nih.gov/health/exercise-and-physical-activity/three-types-exercise-can-improve-your-health-and-physical" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">美國國家老化研究院：運動與日常活動能力</a></p>
     `,
   },
