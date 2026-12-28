@@ -1,4 +1,5 @@
 export const ARTICLE_SLUGS = {
+  25: "strength-training-everyday-life-taoyuan",
   24: "adult-cpr-aed-senior-strength-training",
   23: "senior-protein-intake-food-guide",
   22: "strength-conditioning-combat-to-daily-life",

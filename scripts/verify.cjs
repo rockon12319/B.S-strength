@@ -12,7 +12,17 @@ const read = (route) => fs.readFileSync(path.join(root, "build", route === "/" ?
 const doc = (route) => new JSDOM(read(route)).window.document;
 const config = require("../vercel.json");
 const sitemap = fs.readFileSync(path.join(root, "build/sitemap.xml"), "utf8");
-assert.equal(BLOG_POSTS.length, 24);
+assert.equal(BLOG_POSTS.length, 25);
+const dailyStrengthPost = BLOG_POSTS.find((p) => p.id === 25);
+assert.equal(dailyStrengthPost.author, "呂承諺 教練");
+assert.equal(dailyStrengthPost.date, "2026-12-28");
+for (const topic of ["senior", "beginner"]) assert(matchesTopic(dailyStrengthPost, topic));
+for (const query of ["桃園肌力訓練", "負重行走", "呂承諺"]) assert(filterArticles(BLOG_POSTS, "all", query).includes(dailyStrengthPost));
+const dailyStrengthDoc = doc(articlePath(25));
+assert(dailyStrengthDoc.querySelector('img[src="/chengyan-daily-strength.jpg"][alt]'));
+assert(dailyStrengthDoc.querySelector('a[href="/articles/senior-personal-strength-training"]'));
+assert(dailyStrengthDoc.querySelector('a[href="https://line.me/ti/p/~rockon12319"]'));
+for (const phrase of ["深蹲", "硬舉", "肩推", "負重行走"]) assert(dailyStrengthDoc.body.textContent.includes(phrase));
 const qizhiPost = BLOG_POSTS.find((p) => p.id === 21);
 assert.equal(qizhiPost.author, "陳麒智 教練");
 assert.equal(qizhiPost.date, "2026-10-23");
@@ -128,7 +138,13 @@ async function hydrationCheck(route) {
     await React.act(async () => topicButton('全部文章').click());
     await React.act(async () => document.querySelector('.library-more').click());
     assert.equal(visible(), 16);
-    await React.act(async () => document.querySelector('.library-more').click());
+    while (visible() < BLOG_POSTS.length) {
+      const before = visible();
+      const more = document.querySelector('.library-more');
+      assert(more, 'Missing load-more button');
+      await React.act(async () => more.click());
+      assert(visible() > before, 'Load more did not reveal articles');
+    }
     assert.equal(visible(), BLOG_POSTS.length);
     const search = document.querySelector('input');
     const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;

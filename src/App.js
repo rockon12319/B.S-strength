@@ -67,6 +67,44 @@ const toAbsoluteUrl = (path) => new URL(path, SITE_URL).toString();
 // Article content shared by the interactive site and static page generation.
 export const BLOG_POSTS = [
   {
+    id: 25,
+    title: "肌力訓練不只是為了好看，而是讓日常生活更輕鬆",
+    excerpt: "呂承諺教練分享如何透過深蹲、硬舉、肩推與負重行走，累積日常生活需要的肌力，讓起身、搬重物和提菜更有餘裕。認識桃園肌力訓練與適合新手及長者的訓練方向。",
+    date: "2026-12-28",
+    author: "呂承諺 教練",
+    category: "肌力訓練",
+    tags: ["#桃園肌力訓練", "#桃園健身工作室", "#日常生活肌力", "#長者肌力訓練"],
+    image: "/chengyan-daily-strength.jpg",
+    imageAlt: "桃園 B.S 力線體學員在深蹲架內練習槓鈴深蹲，教練在旁觀察",
+    content: `
+      <p>訓練不只是為了練出好看的身材，更是為了練出一個能適應生活環境的身體。</p><br/>
+      <p>你是否發現，生活中一些原本很平常的小事，現在開始變得吃力了？</p><br/>
+      <p>蹲下上廁所後需要扶著東西才能站起來、搬起地上的重物時覺得費力、想把東西放到高處卻沒有足夠的力量，甚至只是買完菜提著走回家，都比以前更容易疲累。</p><br/>
+      <p>這些看似簡單的生活動作，其實都需要身體具備足夠的肌力、穩定性與動作控制能力。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🏋️ 健身房裡的動作，其實每天都在使用</h2>
+      <p>許多常見的肌力訓練動作，都能對應到我們日常生活中的需求：</p>
+      <ul class="list-disc list-inside space-y-3 my-4">
+        <li><strong>深蹲：</strong>練習蹲下與站起的能力，應用在上廁所、起身及上下樓梯等動作。</li>
+        <li><strong>硬舉：</strong>練習從地面拿起物品，讓身體學習如何協調出力。</li>
+        <li><strong>肩推：</strong>累積上肢肌力與控制能力，應用在將物品放上高處的情境。</li>
+        <li><strong>負重行走：</strong>訓練握力、軀幹穩定與負重移動的能力，就像提著採買的物品走回家。</li>
+      </ul>
+      <p>訓練並不需要完全模仿生活中的每一個動作，而是透過有計畫的練習，提升身體應付不同環境與負荷的能力。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">💪 讓原本吃力的事情，變成有餘裕的事情</h2>
+      <p>假設今天要提著五公斤的菜走回家，對於肌力不足的人來說，可能已經是一件相當費力的事。</p><br/>
+      <p>但當肌力與負重行走能力逐漸提升，同樣五公斤的重量，就可能不再需要花費那麼多力氣去完成。</p><br/>
+      <p><strong>生活中的重量不一定會變輕，但我們可以讓自己的身體變得更強壯。</strong></p><br/>
+      <p>這也是肌力訓練的價值，尤其對中高齡族群而言，保有足夠的肌力，有助於維持日常活動能力與生活自主性。</p><br/>
+      <h2 class="text-xl font-bold text-orange-500 mb-2">🌱 從現在的能力開始，為未來累積肌力</h2>
+      <p>每個人的運動經驗、身體狀況與生活需求都不同，因此訓練不需要一開始就使用大重量。教練會依照個別能力，調整動作、阻力與難度，讓身體循序漸進地適應訓練。如果有持續疼痛、突然出現的活動困難或其他身體不適，建議先尋求醫療專業評估。</p><br/>
+      <p>我們希望透過訓練，讓你不只在健身房裡變強，也能在生活中感受到力量帶來的改變。</p><br/>
+      <p><strong>練出肌力，是為了讓自己有能力過想要的生活。</strong></p><br/>
+      <p>📍 B.S 力線體｜桃園肌力與體能訓練工作室</p><br/>
+      <p>歡迎新手及有肌力訓練需求的朋友，與教練討論適合自己的課程。<a href="/articles/senior-personal-strength-training" class="text-orange-400 underline">認識長者一對一肌力訓練</a>｜<a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">LINE 諮詢</a></p><br/>
+      <p class="text-sm text-gray-400">延伸參考：<a href="https://www.nia.nih.gov/health/exercise-and-physical-activity/three-types-exercise-can-improve-your-health-and-physical" target="_blank" rel="noopener noreferrer" class="text-orange-400 underline">美國國家老化研究院：運動與日常活動能力</a></p>
+    `,
+  },
+  {
     id: 24,
     title: "成人突然倒下，何時要做 CPR、用 AED？桃園 B.S 力線體教練演練紀錄",
     excerpt: "B.S 力線體團隊用演練影片和兩張圖卡，說明成人無反應時如何打 119、辨認異常喘息、開始胸外按壓及使用 AED。陪爸媽來桃園上銀髮肌力課，也可以先認識館內的 AED。",
