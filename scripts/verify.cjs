@@ -138,7 +138,13 @@ async function hydrationCheck(route) {
     await React.act(async () => topicButton('全部文章').click());
     await React.act(async () => document.querySelector('.library-more').click());
     assert.equal(visible(), 16);
-    await React.act(async () => document.querySelector('.library-more').click());
+    while (visible() < BLOG_POSTS.length) {
+      const before = visible();
+      const more = document.querySelector('.library-more');
+      assert(more, 'Missing load-more button');
+      await React.act(async () => more.click());
+      assert(visible() > before, 'Load more did not reveal articles');
+    }
     assert.equal(visible(), BLOG_POSTS.length);
     const search = document.querySelector('input');
     const setValue = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
