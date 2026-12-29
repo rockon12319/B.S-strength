@@ -5,11 +5,13 @@ export const TOPICS = [
   { id: "courses", label: "選課與上課方式", description: "私人一對一、團體課", posts: [10, 13, 15, 16, 17, 18, 19] },
   { id: "sport", label: "格鬥與運動表現", description: "泰拳、散打、專項體能", posts: [2, 6, 11, 17, 21, 22] },
   { id: "recovery", label: "按摩與恢復", description: "運動後的身體照顧", posts: [4] },
+  { id: "monster", label: "怪獸訓練", description: "怪獸訓練系統與教練觀點" },
   { id: "video", label: "上課影片", description: "先看看真實上課情況" },
 ];
 
 export function matchesTopic(post, topicId) {
   if (topicId === "all") return true;
+  if (topicId === "monster") return [post.title, post.excerpt, ...post.tags].join(" ").includes("怪獸訓練");
   if (topicId === "video") return Boolean(post.videoId);
   return Boolean(TOPICS.find((topic) => topic.id === topicId)?.posts?.includes(post.id));
 }
