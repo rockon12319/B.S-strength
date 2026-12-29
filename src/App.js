@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { articlePath, resolvePage } from "./routes";
 import "./styles.css";
 import ArticleLibrary, { ArticleVideo } from "./ArticleLibrary";
+import StudioStory from "./StudioStory";
 import {
   Menu,
   X,
@@ -1622,47 +1623,43 @@ const BlogPost = ({ postId }) => {
 const HomePageContent = ({ scrollToSection }) => {
   return (
     <>
-      <section
-        id="home"
-        className="relative min-h-[70svh] flex items-center justify-center overflow-hidden"
-      >
-        <div className="absolute inset-0 z-0">
+      <section id="home" className="studio-hero">
+        <div className="studio-hero-media">
           <img
             src="/yoyi.jpg"
-            alt="桃園 B.S 力線體肌力與體能訓練工作室"
+            alt="桃園 B.S 力線體學員在工作室進行壺鈴肌力訓練"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover opacity-60"
-            onError={(e) => {
-              e.target.src =
-                "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80";
-            }}
+            className="studio-hero-photo"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-900 via-neutral-900/40 to-neutral-900/60"></div>
+          <div className="studio-hero-shade" aria-hidden="true" />
+          <div className="studio-hero-photo-label" aria-hidden="true">
+            <b>TRAINING IN TAIYUAN</b><span>真實訓練 · 自由重量</span>
+          </div>
         </div>
-
-        <div className="container mx-auto px-5 pt-32 pb-14 md:pt-40 md:pb-24 z-10 relative">
-          <div className="max-w-3xl">
-            <p className="mb-4 text-orange-200 font-bold tracking-wide">B.S 力線體｜桃園健身工作室</p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight tracking-tight">
-              肌力訓練<br /><span className="text-orange-300">私人教練與小班團課</span>
-            </h1>
-            <p className="mt-5 text-lg md:text-xl text-white leading-relaxed">從新手到銀髮族，跟著教練累積自己的肌力儲蓄。</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide" className="inline-flex items-center gap-2 rounded-xl bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-bold">
+        <div className="studio-hero-inner">
+          <div className="studio-hero-copy">
+            <p className="studio-kicker"><span aria-hidden="true" /> B.S 力線體｜桃園健身工作室</p>
+            <h1>肌力訓練<span>私人教練與小班團課</span></h1>
+            <p className="studio-hero-lead">從新手到銀髮族，跟著教練累積自己的肌力儲蓄。</p>
+            <div className="studio-hero-actions">
+              <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide" className="studio-cta-primary">
                 <MessageCircle size={20} aria-hidden="true" />加 LINE 預約體驗
               </a>
-              <a href="/#schedule" className="inline-flex items-center gap-2 rounded-xl border border-white/50 bg-neutral-900/60 hover:bg-neutral-800 px-5 py-3 text-white font-semibold">
+              <a href="/#schedule" className="studio-cta-secondary">
                 課表與費用 <ArrowRight size={17} aria-hidden="true" />
               </a>
             </div>
-            <p id="hero-booking-guide" className="mt-3 text-sm text-gray-200">加好友後，傳送想上的課程、年齡、居住地區與方便時段。</p>
-            <a href="/#location" className="mt-2 inline-flex items-center gap-2 py-2 text-sm text-white underline underline-offset-4"><MapPin size={16} aria-hidden="true" />桃園市桃園區壽星街 60 號 · 地圖與停車</a>
+            <p id="hero-booking-guide" className="studio-hero-guide">加好友後，傳送想上的課程、年齡、居住地區與方便時段。</p>
+            <a href="/#location" className="studio-hero-location"><MapPin size={16} aria-hidden="true" />桃園市桃園區壽星街 60 號 · 地圖與停車</a>
           </div>
+        </div>
+        <div className="studio-hero-footer">
+          <div className="studio-hero-footer-inner"><span><b>5</b> 位專項教練</span><span><b>1:1</b> 私人教練</span><span><b>ALL</b> 新手友善</span><a href="/#studio-story">看訓練日常 <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
 
-      <section id="senior-training" aria-labelledby="senior-heading" className="scroll-mt-20 bg-neutral-900 px-4 py-8 md:py-12">
+      <section id="senior-training" aria-labelledby="senior-heading" className="scroll-mt-20 bg-neutral-900 px-4 py-8 md:py-12 studio-start">
         <div className="mx-auto max-w-3xl">
           <h2 id="senior-heading" className="text-2xl font-bold mb-4">第一次來上課？</h2>
           <div className="rounded-2xl border border-neutral-700 bg-neutral-800 divide-y divide-neutral-700">
@@ -1690,7 +1687,9 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <section id="about" className="py-24 bg-neutral-900">
+      <StudioStory />
+
+      <section id="about" className="py-24 bg-neutral-900 studio-about">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">

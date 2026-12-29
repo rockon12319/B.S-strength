@@ -92,6 +92,23 @@ for (const post of BLOG_POSTS) {
   assert(config.redirects.some((r) => r.has[0].key === "article" && r.has[0].value === String(post.id) && r.destination === route && r.permanent));
 }
 const home = doc("/");
+assert.equal(home.querySelectorAll("h1").length, 1);
+assert(home.querySelector("#home h1").textContent.includes("私人教練與小班團課"));
+assert(home.querySelector('#home a[href="https://line.me/ti/p/~rockon12319"]'));
+assert(home.querySelector('#home a[href="/#schedule"]'));
+assert(home.querySelector('#home a[href="/#location"]'));
+assert(home.querySelector('#home img[src="/yoyi.jpg"][alt]'));
+const story = home.querySelector("#studio-story");
+assert.equal(story.querySelectorAll("[data-story-step]").length, 3);
+for (const href of ["/articles/taoyuan-beginner-group-strength-training", "/articles/strength-training-everyday-life-taoyuan", "/articles/senior-personal-strength-training"]) {
+  assert(story.querySelector(`a[href="${href}"]`), href);
+}
+for (const img of story.querySelectorAll(".story-inline-photo img")) {
+  assert(img.alt.length > 0);
+  assert(fs.existsSync(path.join(root, "public", img.getAttribute("src"))));
+}
+assert(!story.classList.contains("story-enhanced"), "Static/no-JS story should remain readable");
+
 const expectedCoaches = {
   星期一: ["阿瑋教練"], 星期二: ["阿瑋教練"], 星期三: ["阿瑋教練"],
   星期四: ["麒舜教練", "麒舜教練"], 星期六: ["承諺教練"], 星期日: ["麒舜教練", "張立教練"],
