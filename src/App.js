@@ -1641,7 +1641,7 @@ const HomePageContent = ({ scrollToSection }) => {
           <div className="studio-hero-copy">
             <p className="studio-kicker"><span aria-hidden="true" /> B.S 力線體｜桃園健身工作室</p>
             <h1>肌力訓練<span>私人教練與小班團課</span></h1>
-            <p className="studio-hero-lead">從新手到銀髮族，跟著教練累積自己的肌力儲蓄。</p>
+            <p className="studio-hero-lead">從新手到銀髮族，<br />跟著教練累積自己的肌力儲蓄。</p>
             <div className="studio-hero-actions">
               <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide" className="studio-cta-primary">
                 <MessageCircle size={20} aria-hidden="true" />加 LINE 預約體驗
