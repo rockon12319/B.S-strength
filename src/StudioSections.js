@@ -76,14 +76,14 @@ export function StudioEditorial({ posts }) {
   return (
     <section id="training-notes" className="studio-editorial" aria-labelledby="training-notes-heading">
       <div className="editorial-shell">
-        <StudioHeading number="07" english="TRAINING NOTES" title="看懂訓練，再開始訓練。" id="training-notes-heading" description="我們分享實際上課的片段與教學觀念。不只告訴你怎麼做，也希望你知道為什麼這樣練。" />
+        <StudioHeading number="07" english="TRAINING NOTES" title="精選文章｜看懂訓練" id="training-notes-heading" description="先從你關心的主題開始：訓練理念、長者肌力與新手課程。" />
         <div className="studio-editorial-grid">
           {selected.map((post, index) => (
             <a key={post.id} href={articlePath(post.id)} className={`studio-editorial-card story-${index + 1}`}>
               <div className="studio-editorial-image"><img src={post.image} alt={post.imageAlt || post.title} loading="lazy" decoding="async" className={post.videoId ? "studio-editorial-poster" : ""} />
-              <span className="studio-editorial-tag">{post.videoId ? "真實上課影片" : "教練筆記"}</span></div>
+              <span className="studio-editorial-tag">{index === 0 ? "怪獸訓練" : index === 1 ? "長者・影片" : "新手・影片"}</span></div>
               <div className="studio-editorial-copy">
-                <p className="studio-editorial-byline">{post.author} · {post.category}</p>
+                <p className="studio-editorial-byline">{post.author}{index === 0 ? " · 教練筆記" : ""}</p>
                 <h3>{post.title}</h3>
                 <p>{post.excerpt}</p>
                 <span>閱讀{post.videoId ? "與看影片" : "全文"} <ArrowRight size={18} aria-hidden="true" /></span>
@@ -91,7 +91,7 @@ export function StudioEditorial({ posts }) {
             </a>
           ))}
         </div>
-        <a className="studio-editorial-all" href="/articles"><BookOpen size={19} aria-hidden="true" />探索所有肌力與體能文章 <ArrowRight size={18} aria-hidden="true" /></a>
+        <a className="studio-editorial-all" href="/articles"><BookOpen size={19} aria-hidden="true" />查看全部 {posts.length} 篇文章 <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </section>
   );
