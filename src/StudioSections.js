@@ -76,7 +76,7 @@ export function StudioEditorial({ posts }) {
   return (
     <section id="training-notes" className="studio-editorial" aria-labelledby="training-notes-heading">
       <div className="editorial-shell">
-        <StudioHeading number="06" english="TRAINING NOTES" title="看懂訓練，再開始訓練。" id="training-notes-heading" description="我們分享實際上課的片段與教學觀念。不只告訴你怎麼做，也希望你知道為什麼這樣練。" />
+        <StudioHeading number="07" english="TRAINING NOTES" title="看懂訓練，再開始訓練。" id="training-notes-heading" description="我們分享實際上課的片段與教學觀念。不只告訴你怎麼做，也希望你知道為什麼這樣練。" />
         <div className="studio-editorial-grid">
           {selected.map((post, index) => (
             <a key={post.id} href={articlePath(post.id)} className={`studio-editorial-card story-${index + 1}`}>

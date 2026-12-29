@@ -491,3 +491,135 @@ body { background: var(--studio-ink); }
     @keyframes studio-photo-scroll { from { transform:scale(1.055); } to { transform:scale(1); } }
   }
 }
+
+/* Faster homepage browsing — keep the full content in the pre-rendered DOM,
+   but let visitors reach the most useful information without a long scroll. */
+.home-quick-links { background:#1c1d18; color:#f4e9d9; border-block:1px solid #514738; }
+.home-quick-links .editorial-shell { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.65rem; padding-block:.8rem; }
+.home-quick-links a { display:flex; align-items:center; justify-content:space-between; min-height:44px; gap:.5rem; padding:.55rem .9rem; border:1px solid #635645; background:#22231d; border-radius:.4rem; font-size:.94rem; font-weight:750; }
+.home-quick-links a:hover { border-color:#f4a568; color:#ffd3ad; }
+#weekly-schedule, #team, #parking, #location, #senior-training { scroll-margin-top:6rem; }
+.studio-more-info { border:1px solid #bba994; border-radius:.6rem; margin-top:1rem; }
+.studio-more-info > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.2rem; min-height:48px; cursor:pointer; color:#82471e; font-weight:800; list-style:none; }
+.studio-more-info > summary::-webkit-details-marker { display:none; }
+.studio-more-info > summary > svg { flex-shrink:0; }
+.studio-more-info[open] > summary > svg { transform:rotate(180deg); }
+.studio-more-info > div { padding:0 1rem 1rem; }
+.studio-more-info .studio-about-grid { margin-top:0; }
+.parking-more { border-color:#5c5141; background:#20221b; }
+.parking-more > summary { color:#f6c297; }
+.studio-coach-grid > .coach-card { height:auto; min-width:0; }
+.studio-coach-grid .coach-portrait { display:grid; grid-template-columns:minmax(95px,36%) minmax(0,1fr); height:auto; min-height:144px; overflow:hidden; background:#20221a; border-bottom:1px solid #49483e; }
+.studio-coach-grid .coach-portrait > .coach-profile-photo { position:relative; min-height:144px; padding:0; overflow:hidden; background:#35362f; }
+.coach-profile-photo > img { position:absolute; inset:0; object-fit:cover; }
+.studio-coach-grid .coach-portrait > .coach-profile-heading { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:.4rem; min-width:0; padding:.8rem .9rem; }
+.studio-coach-grid .coach-portrait h3 { font-size:1.5rem; font-weight:850; line-height:1.25; color:#fff; }
+.studio-coach-grid .coach-portrait .coach-profile-title { font-size:.92rem; color:#f7b989; font-weight:750; line-height:1.5; }
+.studio-coach-grid .coach-portrait .coach-highlight { font-size:.82rem; color:#d8d0c2; line-height:1.55; overflow-wrap:anywhere; }
+.studio-coach-grid > .coach-card > .coach-card-body { padding:.65rem .85rem .85rem; display:grid; gap:.6rem; }
+.studio-coach-grid .coach-credentials { border:0; }
+.studio-coach-grid .coach-credentials > summary { min-height:44px; padding:.5rem .45rem; border-bottom:1px solid #49483e; }
+.studio-coach-grid .coach-credentials[open] > .coach-credentials-body { padding:.8rem .25rem .5rem; }
+.coach-contact-info { border-top:1px solid #49483e; padding-top:.75rem; }
+.coach-booking a { min-height:44px; font-size:.9rem; padding:.55rem .65rem; border-radius:.45rem; }
+@media(min-width:900px) and (prefers-reduced-motion:no-preference) {
+  .story-enhanced .story-chapter { min-height:clamp(305px,43vh,425px); }
+  .story-stage-frame { aspect-ratio:6/4; }
+}
+@media(min-width:768px) {
+  .studio-coach-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(min-width:1130px) {
+  .studio-coach-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:767px) {
+  .home-quick-links .editorial-shell { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; padding-block:.65rem; }
+  .home-quick-links a { padding:.45rem .7rem; font-size:.86rem; }
+  .studio-hero-inner { padding:clamp(195px,37vw,250px) 1.1rem 1.3rem; }
+  .studio-hero-media { height:clamp(250px,54vw,350px); min-height:0; }
+  .studio-hero h1 { font-size:clamp(2.65rem,10vw,3.8rem); margin:.7rem 0 .8rem; }
+  .studio-hero h1 > span { margin-top:.65rem; }
+  .studio-hero-lead { line-height:1.65; }
+  .studio-hero-actions { margin-top:1rem; }
+  .studio-hero-footer-inner { gap:.55rem 1rem; padding:.7rem 1.1rem; }
+  .editorial-section,.studio-editorial,.studio-story { padding-block:2.2rem; }
+  .editorial-heading { margin-bottom:1.1rem; gap:.6rem; }
+  .editorial-heading h2 { font-size:clamp(1.7rem,6.6vw,2.1rem); }
+  .editorial-kicker { margin-bottom:.45rem; }
+  .editorial-heading-copy { font-size:.91rem; line-height:1.7; }
+  .studio-paths { padding-block:2.1rem 1rem; }
+  .studio-path-card { grid-template-columns:minmax(96px,32%) minmax(0,1fr); }
+  .studio-path-photo { aspect-ratio:auto; min-height:0; }
+  .studio-path-copy { padding:.65rem .75rem; }
+  .studio-path-copy h3 { font-size:1.18rem; margin:.2rem 0 .35rem; }
+  .studio-path-copy p { font-size:.84rem; line-height:1.6; margin-bottom:.5rem; }
+  .studio-path-link { padding-top:.4rem; font-size:.82rem; min-height:32px; }
+  .studio-path-number { min-width:1.75rem;height:1.75rem; }
+  .studio-start { padding:0 0 1.75rem; }
+  .start-visit-grid { gap:1rem; padding-top:1rem; }
+  .start-visit-intro h2 { margin-bottom:.4rem; }
+  .start-visit-intro > p:not(.editorial-kicker) { font-size:.92rem; line-height:1.7; }
+  .start-visit-link { margin-top:.55rem; }
+  .visit-faq summary { padding-block:.85rem; min-height:48px; }
+  .studio-price-card > div:first-child { height:116px; }
+  .studio-price-card > div:nth-child(2) { padding:1rem; }
+  .studio-pricing-grid { gap:.65rem; }
+  .studio-weekly { margin-top:1.1rem; padding:.8rem; }
+  .studio-weekly-grid { gap:.45rem; }
+  .studio-weekly-grid > div { padding:.65rem .7rem; }
+  .studio-weekly-grid > div > span { margin-bottom:.45rem; font-size:1rem; }
+  .studio-weekly-grid [data-schedule-class] { padding-block:.45rem; gap:.4rem; grid-template-columns:minmax(5.65rem,auto) minmax(0,1fr); }
+  .studio-weekly-grid [data-schedule-class] > div { gap:.3rem; }
+  .studio-weekly-grid [data-schedule-class] > div > span { font-size:.78rem; padding:.15rem .4rem; }
+  .price-action { margin-top:1rem; padding-top:.8rem; }
+  .studio-review-grid { gap:.6rem; margin-bottom:1rem; }
+  .studio-review-grid > div { padding:.85rem 1rem; }
+  .studio-review-grid blockquote { font-size:1rem; padding-top:.25rem; }
+  .studio-coach-grid { gap:.65rem; }
+  .story-intro { margin-bottom:1rem; }
+  .story-intro h2 { font-size:1.85rem; margin:.55rem 0 .6rem; }
+  .story-intro > p:not(.studio-kicker) { font-size:.91rem; line-height:1.65; }
+  .story-chapters { gap:.65rem; }
+  .story-chapter { grid-template-columns:minmax(96px,32%) minmax(0,1fr); }
+  .story-inline-photo { aspect-ratio:auto; min-height:0; }
+  .story-chapter-copy { padding:.75rem; }
+  .story-step-index { gap:.45rem; font-size:.73rem; }
+  .story-step-index > strong { font-size:1.12rem; }
+  .story-chapter h3 { font-size:1.09rem; margin:.4rem 0; }
+  .story-chapter-copy > p:not(.story-step-index) { font-size:.84rem; line-height:1.65; }
+  .story-chapter a { font-size:.82rem; margin-top:.45rem; padding:.35rem 0; }
+  .studio-manifesto { padding:1rem; gap:.6rem; }
+  .studio-editorial-grid { gap:.65rem; }
+  .studio-editorial-card,.studio-editorial-card.story-1 { display:grid; grid-template-columns:minmax(92px,32%) minmax(0,1fr); }
+  .studio-editorial-card.story-1 > div:first-child,.studio-editorial-image { height:auto; min-height:0; }
+  .studio-editorial-tag { left:.3rem; top:.35rem; font-size:.65rem; padding:.2rem .3rem; }
+  .studio-editorial-copy { padding:.7rem .8rem; }
+  .studio-editorial-copy h3,.studio-editorial-card.story-1 h3 { font-size:1rem; margin:.3rem 0; }
+  .studio-editorial-copy > p:not(.studio-editorial-byline) { font-size:.82rem; -webkit-line-clamp:2; max-height:3.5em; margin-bottom:.45rem; }
+  .studio-editorial-copy > span { font-size:.82rem; padding-top:.3rem; }
+  .studio-location .h-\[500px\] { height:250px; }
+  .studio-location #parking { margin-top:2rem; }
+  .studio-location #parking > div:first-child { margin-bottom:1rem; }
+  .studio-location .space-y-6.bg-neutral-900\/50 { padding:1rem; }
+  .studio-location .space-y-6.bg-neutral-900\/50 .grid > a { padding:1rem; }
+  .studio-contact h2 { margin-bottom:1rem; }
+  .studio-contact h2 + p { margin-bottom:1.2rem; }
+}
+.pricing-help { background:#25261d; border-color:#68533d; margin-top:0; }
+.pricing-help > summary { color:#f6c297; padding:.85rem 1rem; }
+.pricing-help > .course-finder { background:transparent; border:0; padding:.25rem 1rem 1rem; }
+.pricing-help > .course-finder > .course-finder-eyebrow,.pricing-help > .course-finder > h3 { display:none; }
+@media(max-width:767px) {
+  .studio-price-card > div:first-child > div:last-child { padding:.85rem 1rem; }
+  .studio-price-card > div:first-child h3 { font-size:1.2rem; }
+  .studio-price-card > div:nth-child(2) .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top:.55rem; }
+  .studio-price-card > div:nth-child(2) .border-b { padding-bottom:.55rem; }
+  #massage-training .studio-price-card { display:grid; grid-template-columns:minmax(98px,34%) minmax(0,1fr); }
+  .studio-pricing-grid > #massage-training .studio-price-card > div:first-child { height:auto; min-height:134px; }
+  #massage-training .studio-price-card > div:first-child > div:last-child { padding:.55rem; }
+  #massage-training .studio-price-card > div:first-child > div:last-child > span { font-size:.7rem; }
+  #massage-training .studio-price-card h3 { font-size:1rem; }
+  #massage-training .studio-price-card h3 > span { display:none; }
+  #massage-training .studio-price-card > div:nth-child(2) { padding:.7rem; display:flex; align-items:center; min-width:0; }
+  #massage-training .studio-price-card > div:nth-child(2) > div { width:100%; }
+}

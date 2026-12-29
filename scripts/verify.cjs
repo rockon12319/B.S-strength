@@ -138,6 +138,27 @@ assert(corporate.textContent.includes('開課時間可與教練討論'));
 assert(corporate.textContent.includes('收費方式與團體課程相同'));
 assert(home.querySelector('a[href="https://line.me/ti/p/~rockon12319"]').textContent.includes("LINE"));
 assert.equal(home.querySelectorAll("details.coach-credentials").length, 5);
+assert.equal(home.querySelectorAll(".coach-card .coach-profile-heading h3").length, 5);
+assert.equal(home.querySelectorAll("details.coach-credentials[open]").length, 0);
+for (const card of home.querySelectorAll(".coach-card")) {
+  assert(card.querySelector("details.coach-credentials .coach-credentials-body"));
+  assert(card.querySelector(".coach-booking a[href]"));
+}
+assert(home.querySelector(".coach-card .coach-highlight").textContent.length > 0);
+const coachYan = [...home.querySelectorAll(".coach-card")].find((card) => card.querySelector("h3").textContent === "呂承諺");
+assert(coachYan.textContent.includes("怪獸訓練：C級"));
+assert(coachYan.querySelector('a[href="https://line.me/ti/p/~ian3457"]'));
+const homeSectionOrder = [...home.querySelectorAll("main section[id]")].map((section) => section.id);
+assert(homeSectionOrder.indexOf("schedule") < homeSectionOrder.indexOf("team"));
+assert(homeSectionOrder.indexOf("team") < homeSectionOrder.indexOf("studio-story"));
+assert(home.querySelector("#group-training").textContent.includes("桃園肌力團體班"));
+assert(home.querySelector("#parking details figure img[src='/parking-route-wenzhong.png']"));
+assert(home.querySelector(".about-more").textContent.includes("桃園格鬥與防身"));
+for (const id of ["schedule", "weekly-schedule", "team", "location"]) {
+  assert(home.querySelector(`.home-quick-links a[href="/#${id}"]`));
+  assert(home.querySelector(`#${id}`));
+}
+
 assert(home.body.textContent.includes("週六 10:00–15:30"));
 assert(home.body.textContent.includes("週日至週五 10:00–21:30"));
 for (const review of ["DLg7R4qhPn5KZiLP9", "mpocbg7jvMqxMJg98", "jyNFeGhig8yB2fHK9"]) assert(home.querySelector(`a[href="https://maps.app.goo.gl/${review}"]`));
@@ -202,3 +223,4 @@ global.IS_REACT_ACT_ENVIRONMENT = true;
   for (const route of ["/", "/articles", ...BLOG_POSTS.map((p) => articlePath(p.id)), "/404"]) await hydrationCheck(route);
   console.log(`PASS: ${BLOG_POSTS.length} complete article pages, metadata, images, sitemap, permanent redirect mappings, booking, 5 expandable coach cards, 3 sourced reviews, opening hours, 404, and hydration of all ${BLOG_POSTS.length + 3} pages.`);
 })().catch((error) => { console.error(error); process.exitCode = 1; });
+
