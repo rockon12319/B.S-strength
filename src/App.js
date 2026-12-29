@@ -3,6 +3,7 @@ import { articlePath, resolvePage } from "./routes";
 import "./styles.css";
 import ArticleLibrary, { ArticleVideo } from "./ArticleLibrary";
 import StudioStory from "./StudioStory";
+import { StartPaths, StudioEditorial, StudioHeading, MobileTrainingDock, CourseFinder, RelatedArticles } from "./StudioSections";
 import {
   Menu,
   X,
@@ -1093,6 +1094,7 @@ const BSGymWebsite = ({ initialPage }) => {
   const selectedPostId = page.postId;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showMobileDock, setShowMobileDock] = useState(false);
   const selectedPost = BLOG_POSTS.find((post) => post.id === selectedPostId);
   const currentCanonicalUrl =
     currentView === "post" && selectedPost
@@ -1240,8 +1242,10 @@ const BSGymWebsite = ({ initialPage }) => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+      setShowMobileDock(window.scrollY > 520);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -1286,7 +1290,7 @@ const BSGymWebsite = ({ initialPage }) => {
       )}
 
       <nav
-        className={`fixed w-full z-50 transition-all duration-300 ${
+        className={`site-nav fixed w-full z-50 transition-all duration-300 ${
           scrolled || currentView !== "home"
             ? "bg-neutral-900/95 shadow-lg backdrop-blur-sm py-3"
             : "bg-transparent py-6"
@@ -1313,12 +1317,12 @@ const BSGymWebsite = ({ initialPage }) => {
             </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-6 text-sm font-medium tracking-wide">
+          <div className="site-nav-links hidden lg:flex items-center gap-6 text-sm font-medium tracking-wide">
             <a
-              href="/#about" onClick={() => setIsMenuOpen(false)}
+              href="/#start-here" onClick={() => setIsMenuOpen(false)}
               className="hover:text-orange-500 transition-colors"
             >
-              關於我們
+              開始訓練
             </a>
             <a
               href="/#schedule" onClick={() => setIsMenuOpen(false)}
@@ -1362,7 +1366,7 @@ const BSGymWebsite = ({ initialPage }) => {
             </a>
           </div>
 
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={toggleMenu}
               aria-label={isMenuOpen ? "關閉導覽選單" : "開啟導覽選單"}
@@ -1375,13 +1379,13 @@ const BSGymWebsite = ({ initialPage }) => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-neutral-800 shadow-xl border-t border-neutral-700 animate-in slide-in-from-top-5">
+          <div className="lg:hidden absolute top-full left-0 w-full bg-neutral-800 shadow-xl border-t border-neutral-700 animate-in slide-in-from-top-5">
             <div className="flex flex-col p-4 gap-4 text-center">
               <a
-                href="/#about" onClick={() => setIsMenuOpen(false)}
+                href="/#start-here" onClick={() => setIsMenuOpen(false)}
                 className="py-2 hover:text-orange-500 border-b border-neutral-700/50"
               >
-                關於我們
+                開始訓練
               </a>
               <a
                 href="/#schedule" onClick={() => setIsMenuOpen(false)}
@@ -1435,7 +1439,7 @@ const BSGymWebsite = ({ initialPage }) => {
         )}
       </main>
 
-      <footer className="bg-neutral-950 py-12 text-sm text-gray-500 border-t border-neutral-900">
+      <footer className="site-footer bg-neutral-950 py-12 text-sm text-gray-500 border-t border-neutral-900">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="text-center md:text-left">
@@ -1488,6 +1492,7 @@ const BSGymWebsite = ({ initialPage }) => {
           </div>
         </div>
       </footer>
+      {showMobileDock && !isMenuOpen && <MobileTrainingDock />}
     </div>
   );
 };
@@ -1525,7 +1530,7 @@ const BlogPost = ({ postId }) => {
   };
 
   return (
-    <div className="pt-24 pb-12 min-h-screen bg-neutral-900">
+    <div className="editorial-article pt-24 pb-12 min-h-screen bg-neutral-900">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="flex justify-between items-center mb-8">
           <a
@@ -1555,7 +1560,8 @@ const BlogPost = ({ postId }) => {
           </button>
         </div>
 
-        <div className="mb-10">
+        <div className="editorial-article-header mb-10">
+          <p className="editorial-kicker">B.S / TRAINING NOTES</p>
           <div className="flex gap-2 mb-4 flex-wrap">
             {post.tags.map((tag) => (
               <span
@@ -1569,7 +1575,7 @@ const BlogPost = ({ postId }) => {
           <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
             {post.title}
           </h1>
-          <div className="flex items-center gap-6 text-gray-400 text-sm border-b border-neutral-700 pb-8">
+          <div className="article-meta-row flex items-center gap-6 text-gray-400 text-sm border-b border-neutral-700 pb-8">
             <span className="flex items-center gap-2">
               <User size={16} /> {post.author}
             </span>
@@ -1594,9 +1600,10 @@ const BlogPost = ({ postId }) => {
 
         }
         {[10, 13].includes(post.id) && <p className="mb-8 p-4 bg-orange-500/10 rounded-xl text-orange-200">報名前提醒：所有團體課程（含長者肌力班）皆限 65 歲以下；超過 65 歲請洽私人一對一訓練。</p>}
-        <article className="prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
+        <article className="editorial-article-body prose prose-invert prose-lg max-w-none text-gray-300 leading-loose">
           <div dangerouslySetInnerHTML={{ __html: post.content }} />
         </article>
+        <RelatedArticles post={post} posts={BLOG_POSTS} />
 
         <div className="mt-16 bg-neutral-800 p-8 rounded-2xl border border-neutral-700 text-center">
           <h3 className="text-2xl font-bold text-white mb-4">
@@ -1640,8 +1647,8 @@ const HomePageContent = ({ scrollToSection }) => {
         <div className="studio-hero-inner">
           <div className="studio-hero-copy">
             <p className="studio-kicker"><span aria-hidden="true" /> B.S 力線體｜桃園健身工作室</p>
-            <h1>肌力訓練<span>私人教練與小班團課</span></h1>
-            <p className="studio-hero-lead">從新手到銀髮族，<br />跟著教練累積自己的肌力儲蓄。</p>
+            <h1>把力量，<br />練回生活。<span>桃園肌力訓練｜私人教練與小班團課</span></h1>
+            <p className="studio-hero-lead">從新手到銀髮族，跟著教練練得更強壯。<br />把訓練累積的力量，帶回每一天。</p>
             <div className="studio-hero-actions">
               <a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer" aria-describedby="hero-booking-guide" className="studio-cta-primary">
                 <MessageCircle size={20} aria-hidden="true" />加 LINE 預約體驗
@@ -1655,14 +1662,16 @@ const HomePageContent = ({ scrollToSection }) => {
           </div>
         </div>
         <div className="studio-hero-footer">
-          <div className="studio-hero-footer-inner"><span><b>5</b> 位專項教練</span><span><b>1:1</b> 私人教練</span><span><b>ALL</b> 新手友善</span><a href="/#studio-story">看訓練日常 <span aria-hidden="true">↓</span></a></div>
+          <div className="studio-hero-footer-inner"><span><b>5</b> 位專項教練</span><span><b>1:1</b> 私人教練</span><span><b>0</b> 基礎也能開始</span><a href="/#studio-story">看訓練日常 <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
 
+      <StartPaths />
+
       <section id="senior-training" aria-labelledby="senior-heading" className="scroll-mt-20 bg-neutral-900 px-4 py-8 md:py-12 studio-start">
-        <div className="mx-auto max-w-3xl">
-          <h2 id="senior-heading" className="text-2xl font-bold mb-4">第一次來上課？</h2>
-          <div className="rounded-2xl border border-neutral-700 bg-neutral-800 divide-y divide-neutral-700">
+        <div className="editorial-shell start-visit-grid">
+          <div className="start-visit-intro"><p className="editorial-kicker">FIRST VISIT · 初次到店</p><h2 id="senior-heading">第一次來上課？</h2><p>不用自己摸索適合的課程。先跟教練說說你的需求，確認費用與時間，再安心開始。</p><a href="/#contact" className="start-visit-link">了解預約方式 <ArrowRight size={17} aria-hidden="true" /></a></div>
+          <div className="visit-faq rounded-2xl border border-neutral-700 bg-neutral-800 divide-y divide-neutral-700">
             <details className="group px-5 md:px-6">
               <summary className="flex items-center justify-between gap-3 py-5 cursor-pointer font-bold text-white">替爸媽選課 <ChevronDown size={20} aria-hidden="true" className="text-orange-300 group-open:rotate-180" /></summary>
               <div className="pb-5 space-y-3 leading-relaxed text-gray-200">
@@ -1689,28 +1698,15 @@ const HomePageContent = ({ scrollToSection }) => {
 
       <StudioStory />
 
-      <section id="about" className="py-24 bg-neutral-900 studio-about">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              為什麼選擇 B.S 力線體？
-            </h2>
-            <div className="w-24 h-1.5 bg-orange-600 mx-auto rounded-full"></div>
-            <div className="mt-8 max-w-3xl mx-auto space-y-6">
-              <p className="text-gray-300 text-lg leading-relaxed">
-                我們位於桃園市桃園區
-                <span className="text-orange-400 font-bold">
-                  壽星街（近桃園市政府）
-                </span>
-                ，由五位專項教練組成團隊，重視教學品質與學員的實際進步，依照不同需求安排訓練。
-              </p>
-              <p className="text-white text-xl md:text-2xl font-bold leading-relaxed border-l-4 border-orange-500 pl-6 py-2 bg-neutral-800/30 rounded-r-lg">
-                「肌力訓練是我們最重視的事情，我們幫助別人變強壯，無論年齡都應該要訓練累積肌力財富。」
-              </p>
-            </div>
+      <section id="about" className="studio-about editorial-section">
+        <div className="editorial-shell">
+          <StudioHeading number="03" english="OUR PHILOSOPHY" title="我們為什麼重視肌力？" description="我們位於桃園市桃園區壽星街（近桃園市政府），由五位專項教練組成團隊，重視教學品質與學員的實際進步，依照不同需求安排訓練。" />
+          <div className="studio-manifesto">
+            <p>「肌力訓練是我們最重視的事情，<strong>我們幫助別人變強壯，</strong>無論年齡都應該要訓練累積肌力財富。」</p>
+            <div><span>B.S 力線體</span><small>STRENGTH FOR LIFE</small></div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
+          <div className="studio-about-grid grid md:grid-cols-3 gap-8 mt-12">
             <FeatureCard
               image="/Pistol Squat.jpg"
               title="肌力與體能專業"
@@ -1733,96 +1729,12 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <section id="schedule" className="py-24 bg-neutral-800">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              桃園肌力課程與透明費用
-            </h2>
-            <p className="text-gray-400">
-              價格公開透明，專業高品質，無強迫推銷
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-            <div className="bg-neutral-900 p-6 rounded-2xl shadow-xl border border-neutral-700/50">
-              <div className="flex items-center gap-3 mb-6">
-                <CalendarCheck className="text-orange-500" size={28} />
-                <h3 className="text-2xl font-bold">每週團體課表</h3>
-              </div>
-              <p className="text-base leading-relaxed text-orange-200 mb-6">所有團課含長者肌力班皆限 65 歲以下；超過 65 歲請洽私人一對一訓練。</p>
-
-              <div className="space-y-4">
-                <ScheduleItem
-                  day="星期一"
-                  classes={[
-                    {
-                      time: "19:30 - 20:50",
-                      title: "進階肌力班",
-                      coach: "阿瑋教練",
-                      beginnerFriendly: true,
-                    },
-                  ]}
-                />
-
-                <ScheduleItem
-                  day="星期二"
-                  classes={[
-                    {
-                      time: "20:00 - 21:20",
-                      title: "進階肌力班",
-                      coach: "阿瑋教練",
-                      beginnerFriendly: true,
-                    },
-                  ]}
-                />
-
-                <ScheduleItem
-                  day="星期三"
-                  classes={[
-                    { time: "20:00 - 21:20", title: "進階肌力班", coach: "阿瑋教練" },
-                  ]}
-                />
-
-                <ScheduleItem
-                  day="星期四"
-                  accent="green"
-                  classes={[
-                    { time: "18:00 - 19:20", title: "進階肌力班", coach: "麒舜教練" },
-                    {
-                      time: "19:30 - 20:50",
-                      title: "長者肌力班",
-                      coach: "麒舜教練",
-                      beginnerFriendly: true,
-                    },
-                  ]}
-                />
-
-                <ScheduleItem
-                  day="星期六"
-                  classes={[
-                    {
-                      time: "14:00 - 15:20",
-                      title: "初階肌力班",
-                      coach: "承諺教練",
-                      beginnerFriendly: true,
-                    },
-                  ]}
-                />
-
-                <ScheduleItem
-                  day="星期日"
-                  accent="red"
-                  classes={[
-                    { time: "18:00 - 19:00", title: "泰拳 Muay Thai", coach: "麒舜教練" },
-                    { time: "19:00 - 20:00", title: "柔術 Jiu-Jitsu", coach: "張立教練" },
-                  ]}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-orange-500/40 transition-colors h-full">
+      <section id="schedule" className="studio-schedule editorial-section">
+        <div className="editorial-shell">
+          <StudioHeading number="04" english="CLASSES & PRICING" title="桃園肌力課程與透明費用" description="價格公開透明，專業高品質，無強迫推銷。選擇適合自己的課程與上課時段。" />
+          <div className="studio-pricing-grid">
+            <div id="private-training" className="studio-price-column">
+              <div className="studio-price-card bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-orange-500/40 transition-colors h-full">
                 <div className="relative h-56 overflow-hidden bg-neutral-800">
                   <img
                     src="/1V1.jpg"
@@ -1847,7 +1759,7 @@ const HomePageContent = ({ scrollToSection }) => {
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <div className="space-y-6">
+                  <div id="group-training" className="studio-price-column">
                     <div className="border-b border-neutral-700/50 pb-4">
                       <h4 className="text-lg font-bold text-orange-400 mb-2">
                         一對一私人教練
@@ -1884,7 +1796,7 @@ const HomePageContent = ({ scrollToSection }) => {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-green-500/40 transition-colors">
+              <div className="studio-price-card bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-green-500/40 transition-colors">
                 <div className="relative h-52 overflow-hidden bg-neutral-800">
                   <img
                     src="/daily.webp"
@@ -1961,7 +1873,9 @@ const HomePageContent = ({ scrollToSection }) => {
                 <p className="text-sm text-gray-300 leading-relaxed">開課時間可與教練討論，收費方式與團體課程相同。</p>
               </aside>
 
-              <div className="bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-purple-500/40 transition-colors">
+            </div>
+            <div id="massage-training" className="studio-price-column">
+              <div className="studio-price-card bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-purple-500/40 transition-colors">
                 <div className="relative h-48 overflow-hidden bg-neutral-800">
                   <img
                     src="/massage1.jpg"
@@ -2008,6 +1922,9 @@ const HomePageContent = ({ scrollToSection }) => {
                 </div>
               </div>
 
+              <CourseFinder />
+            </div>
+          </div>
               <div className="bg-neutral-800/50 p-4 rounded-xl text-sm text-gray-400 flex gap-2 items-start">
                 <div className="min-w-[4px] h-full bg-yellow-500 rounded-full"></div>
                 <p>
@@ -2015,23 +1932,91 @@ const HomePageContent = ({ scrollToSection }) => {
                   LINE。
                 </p>
               </div>
+            <div id="weekly-schedule" className="studio-weekly bg-neutral-900 p-6 rounded-2xl border border-neutral-700/50">
+              <div className="flex items-center gap-3 mb-6">
+                <CalendarCheck className="text-orange-500" size={28} />
+                <h3 className="text-2xl font-bold">每週團體課表</h3>
+              </div>
+              <p className="text-base leading-relaxed text-orange-200 mb-6">所有團課含長者肌力班皆限 65 歲以下；超過 65 歲請洽私人一對一訓練。</p>
+
+              <div className="studio-weekly-grid">
+                <ScheduleItem
+                  day="星期一"
+                  classes={[
+                    {
+                      time: "19:30 - 20:50",
+                      title: "進階肌力班",
+                      coach: "阿瑋教練",
+                      beginnerFriendly: true,
+                    },
+                  ]}
+                />
+
+                <ScheduleItem
+                  day="星期二"
+                  classes={[
+                    {
+                      time: "20:00 - 21:20",
+                      title: "進階肌力班",
+                      coach: "阿瑋教練",
+                      beginnerFriendly: true,
+                    },
+                  ]}
+                />
+
+                <ScheduleItem
+                  day="星期三"
+                  classes={[
+                    { time: "20:00 - 21:20", title: "進階肌力班", coach: "阿瑋教練" },
+                  ]}
+                />
+
+                <ScheduleItem
+                  day="星期四"
+                  accent="green"
+                  classes={[
+                    { time: "18:00 - 19:20", title: "進階肌力班", coach: "麒舜教練" },
+                    {
+                      time: "19:30 - 20:50",
+                      title: "長者肌力班",
+                      coach: "麒舜教練",
+                      beginnerFriendly: true,
+                    },
+                  ]}
+                />
+
+                <ScheduleItem
+                  day="星期六"
+                  classes={[
+                    {
+                      time: "14:00 - 15:20",
+                      title: "初階肌力班",
+                      coach: "承諺教練",
+                      beginnerFriendly: true,
+                    },
+                  ]}
+                />
+
+                <ScheduleItem
+                  day="星期日"
+                  accent="red"
+                  classes={[
+                    { time: "18:00 - 19:00", title: "泰拳 Muay Thai", coach: "麒舜教練" },
+                    { time: "19:00 - 20:00", title: "柔術 Jiu-Jitsu", coach: "張立教練" },
+                  ]}
+                />
+              </div>
             </div>
-          </div>
+
+
+          <div className="price-action"><p>還不確定哪一種課程適合你？先跟教練聊聊。</p><a href="https://line.me/ti/p/~rockon12319" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" />加 LINE 詢問課程</a></div>
         </div>
       </section>
 
-      <section id="team" className="py-24 bg-neutral-900">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              認識 B.S 力線體的 5 位教練
-            </h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              從肌力與體能到格鬥教學，依照您的目標、經驗與身體狀況，找到適合的教練。
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section id="team" className="studio-team editorial-section">
+        <div className="editorial-shell">
+          <StudioHeading number="05" english="MEET THE COACHES" title="認識 B.S 力線體的 5 位教練" description="從肌力與體能到格鬥教學，依照您的目標、經驗與身體狀況，找到適合的教練。" />
+          <div className="studio-coach-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <CoachCard
               name="陳麒舜"
               title="肌力與體能 / 格鬥教練"
@@ -2207,25 +2192,13 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <section id="reviews" className="py-24 bg-neutral-800">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              學員見證回饋
-            </h2>
-            <div className="flex justify-center gap-1 text-yellow-500 mb-4">
-              <Star fill="currentColor" />
-              <Star fill="currentColor" />
-              <Star fill="currentColor" />
-              <Star fill="currentColor" />
-              <Star fill="currentColor" />
-            </div>
-            <p className="text-gray-400">
-              以下節錄自 Google 商家公開評論，可點連結閱讀完整內容。
-            </p>
-          </div>
+      <StudioEditorial posts={BLOG_POSTS} />
 
-          <div className="grid md:grid-cols-3 gap-6 mb-12">
+      <section id="reviews" className="studio-reviews editorial-section">
+        <div className="editorial-shell">
+          <StudioHeading number="07" english="REAL VOICES" title="聽聽學員怎麼說。" description="以下節錄自 Google 商家公開評論，可點連結閱讀完整內容。" />
+          <div className="studio-review-stars" aria-label="五星評論節錄">{[1,2,3,4,5].map((star) => <Star key={star} size={22} fill="currentColor" aria-hidden="true" />)}<span>真實評論 · 在地學員的訓練體驗</span></div>
+          <div className="studio-review-grid grid md:grid-cols-3 gap-6 mb-12">
             <ReviewCard name="大嘴魚" tag="理解訓練方法"
               content="讓新手知道為何以及如何而練"
               source="https://maps.app.goo.gl/DLg7R4qhPn5KZiLP9" />
@@ -2244,13 +2217,7 @@ const HomePageContent = ({ scrollToSection }) => {
               rel="noreferrer noopener"
               className="inline-flex items-center gap-2 bg-neutral-900 border border-neutral-700 hover:border-orange-500 text-white px-8 py-4 rounded-xl transition-all hover:-translate-y-1 shadow-lg"
             >
-              <img
-                src="https://www.google.com/favicon.ico"
-                alt="Google 評論"
-                loading="lazy"
-                decoding="async"
-                className="w-5 h-5"
-              />
+              <MapPin size={20} aria-hidden="true" />
               <span className="font-bold">前往 Google 看更多桃園在地評論</span>
               <ExternalLink size={18} className="text-gray-400" />
             </a>
@@ -2258,7 +2225,7 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <section id="faq" className="py-24 bg-neutral-900">
+      <section id="faq" className="studio-faq editorial-section">
         <div className="container mx-auto px-4 max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -2295,7 +2262,7 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <section id="location" className="py-24 bg-neutral-800 relative">
+      <section id="location" className="studio-location editorial-section relative">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
@@ -2533,9 +2500,11 @@ const HomePageContent = ({ scrollToSection }) => {
 
       <section
         id="contact"
-        className="py-24 bg-gradient-to-br from-orange-600 to-orange-700 relative overflow-hidden"
+        className="studio-contact editorial-section relative overflow-hidden"
+        style={{ backgroundImage: 'linear-gradient(90deg,rgba(18,19,16,.97),rgba(18,19,16,.8)),url("/GroupCourses1.webp")' }}
       >
-        <div className="container mx-auto px-4 text-center relative z-10">
+        <div className="editorial-shell text-center relative z-10">
+          <p className="studio-kicker contact-kicker"><span aria-hidden="true" /> YOUR NEXT STEP</p>
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-8 tracking-tight">
             準備好開始累積肌力了嗎？
           </h2>
@@ -2689,7 +2658,7 @@ const CoachCard = ({
         : "border-neutral-700/50 hover:border-orange-500/30"
     }`}
   >
-    <div className="h-64 md:h-[30rem] overflow-hidden relative bg-neutral-700 shrink-0">
+    <div className="coach-portrait h-64 md:h-[30rem] overflow-hidden relative bg-neutral-700 shrink-0">
       <img
         src={image}
         alt={altText}
@@ -2739,7 +2708,7 @@ const CoachCard = ({
       </div>
 
 
-      <div className="md:hidden">
+      <div className="coach-representative">
         <h4 className="font-bold text-white mb-2">代表證照</h4>
         <ul className="list-disc list-inside text-sm text-gray-300 space-y-1">
           {(certifications || []).slice(0, 3).map((cert) => <li key={cert}>{cert}</li>)}

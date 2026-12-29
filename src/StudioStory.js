@@ -65,7 +65,7 @@ export default function StudioStory() {
     <section id="studio-story" className={`studio-story${enhanced ? " story-enhanced" : ""}`} ref={storyRef} aria-labelledby="studio-story-heading">
       <div className="studio-story-inner">
         <header className="story-intro">
-          <p className="studio-kicker"><span aria-hidden="true" /> THE SPACE · 訓練日常</p>
+          <p className="studio-kicker"><span aria-hidden="true" /> 02 / THE SPACE · 訓練日常</p>
           <h2 id="studio-story-heading">力量，是在生活裡<br className="story-desktop-break" />慢慢練出來的。</h2>
           <p>看看力線體真實的上課場景。從踏入工作室，到把力量帶回自己的生活。</p>
           <span className="story-scroll-note" aria-hidden="true">向下滑動，探索三個訓練片段 <span>↓</span></span>

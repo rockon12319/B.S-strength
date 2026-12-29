@@ -108,6 +108,21 @@ for (const img of story.querySelectorAll(".story-inline-photo img")) {
   assert(fs.existsSync(path.join(root, "public", img.getAttribute("src"))));
 }
 assert(!story.classList.contains("story-enhanced"), "Static/no-JS story should remain readable");
+assert.equal(home.querySelectorAll("#start-here .studio-path-card").length, 3);
+assert(home.querySelector("#private-training"));
+assert(home.querySelector("#weekly-schedule"));
+assert.equal(home.querySelectorAll(".course-finder-options button").length, 3);
+assert(home.querySelector('.course-finder-options button[aria-pressed="true"]'));
+assert.equal(home.querySelectorAll("#training-notes .studio-editorial-card").length, 3);
+assert(!home.querySelector('script[src*="cdn.tailwindcss.com"]'), "Compiled local stylesheet must not depend on a runtime CDN");
+for (const post of BLOG_POSTS) {
+  const relatedLinks = [...doc(articlePath(post.id)).querySelectorAll(".related-reads-grid a")];
+  assert.equal(relatedLinks.length, 3);
+  assert(relatedLinks.every((link) => link.getAttribute("href") !== articlePath(post.id)));
+  assert(relatedLinks.every((link) => resolvePage(link.getAttribute("href")).view === "post"));
+}
+assert(doc(articlePath(5)).querySelector(`.related-reads-grid a[href="${articlePath(25)}"]`));
+
 
 const expectedCoaches = {
   星期一: ["阿瑋教練"], 星期二: ["阿瑋教練"], 星期三: ["阿瑋教練"],
