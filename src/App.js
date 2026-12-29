@@ -1262,12 +1262,25 @@ const BSGymWebsite = ({ initialPage }) => {
     return () => window.removeEventListener("popstate", syncPage);
   }, []);
 
+  // Links that specifically request a collapsed section should reveal that section.
+  useEffect(() => {
+    if (currentView !== "home") return;
+    const openRequestedInfo = () => {
+      if (window.location.hash === "#parking") document.querySelector("#parking .parking-more")?.setAttribute("open", "");
+      if (window.location.hash === "#senior-training") document.querySelector("#senior-training .visit-faq details")?.setAttribute("open", "");
+    };
+    openRequestedInfo();
+    window.addEventListener("hashchange", openRequestedInfo);
+    return () => window.removeEventListener("hashchange", openRequestedInfo);
+  }, [currentView]);
+
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const scrollToSection = (id) => {
     if (currentView !== "home") {
       window.location.assign(`/#${id}`);
       return;
     }
+    if (id === "parking") document.querySelector("#parking .parking-more")?.setAttribute("open", "");
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setIsMenuOpen(false);
   };
@@ -1666,6 +1679,15 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
+      <nav className="home-quick-links" aria-label="首頁快速導覽">
+        <div className="editorial-shell">
+          <a href="/#schedule">課程費用 <ArrowRight size={14} aria-hidden="true" /></a>
+          <a href="/#weekly-schedule">每週課表 <ArrowRight size={14} aria-hidden="true" /></a>
+          <a href="/#team">教練介紹 <ArrowRight size={14} aria-hidden="true" /></a>
+          <a href="/#location">交通停車 <ArrowRight size={14} aria-hidden="true" /></a>
+        </div>
+      </nav>
+
       <StartPaths />
 
       <section id="senior-training" aria-labelledby="senior-heading" className="scroll-mt-20 bg-neutral-900 px-4 py-8 md:py-12 studio-start">
@@ -1696,42 +1718,9 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <StudioStory />
-
-      <section id="about" className="studio-about editorial-section">
-        <div className="editorial-shell">
-          <StudioHeading number="03" english="OUR PHILOSOPHY" title="我們為什麼重視肌力？" description="我們位於桃園市桃園區壽星街（近桃園市政府），由五位專項教練組成團隊，重視教學品質與學員的實際進步，依照不同需求安排訓練。" />
-          <div className="studio-manifesto">
-            <p>「肌力訓練是我們最重視的事情，<strong>我們幫助別人變強壯，</strong>無論年齡都應該要訓練累積肌力財富。」</p>
-            <div><span>B.S 力線體</span><small>STRENGTH FOR LIFE</small></div>
-          </div>
-
-          <div className="studio-about-grid grid md:grid-cols-3 gap-8 mt-12">
-            <FeatureCard
-              image="/Pistol Squat.jpg"
-              title="肌力與體能專業"
-              description="我們不只追求體態線條，更重視身體的實質強壯。透過科學化的壓力刺激（訓練），有助於提升肌力與動作能力，支持日常活動與運動表現；課程會依照每個人的狀況調整。"
-              altText="桃園肌力訓練與體能專業教學"
-            />
-            <FeatureCard
-              image="/fight.webp"
-              title="桃園格鬥與防身"
-              description="結合散打、泰拳與綜合格鬥（MMA）元素，提供高強度的體能訓練與實用的防身技巧。不僅能釋放壓力，更能訓練反應速度與協調性。"
-              altText="桃園散打泰拳MMA格鬥教學"
-            />
-            <FeatureCard
-              image="/oldtraning.webp"
-              title="全年齡層與銀髮族教學"
-              description="從兒童體適能到銀髮族抗老化訓練。我們深知不同年齡層的需求，提供安全且循序漸進的指導，讓運動成為全家人的健康習慣。"
-              altText="桃園銀髮族抗老化肌力訓練"
-            />
-          </div>
-        </div>
-      </section>
-
       <section id="schedule" className="studio-schedule editorial-section">
         <div className="editorial-shell">
-          <StudioHeading number="04" english="CLASSES & PRICING" title="桃園肌力課程與透明費用" description="價格公開透明，專業高品質，無強迫推銷。選擇適合自己的課程與上課時段。" />
+          <StudioHeading number="02" english="CLASSES & PRICING" title="桃園肌力課程與透明費用" description="價格公開透明，專業高品質，無強迫推銷。選擇適合自己的課程與上課時段。" />
           <div className="studio-pricing-grid">
             <div id="private-training" className="studio-price-column">
               <div className="studio-price-card bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-orange-500/40 transition-colors h-full">
@@ -1759,7 +1748,7 @@ const HomePageContent = ({ scrollToSection }) => {
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <div id="group-training" className="studio-price-column">
+                  <div className="studio-price-column">
                     <div className="border-b border-neutral-700/50 pb-4">
                       <h4 className="text-lg font-bold text-orange-400 mb-2">
                         一對一私人教練
@@ -1795,7 +1784,7 @@ const HomePageContent = ({ scrollToSection }) => {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div id="group-training" className="studio-price-column group-price-column">
               <div className="studio-price-card bg-neutral-900 rounded-2xl shadow-xl border border-neutral-700/50 overflow-hidden group hover:border-green-500/40 transition-colors">
                 <div className="relative h-52 overflow-hidden bg-neutral-800">
                   <img
@@ -1922,7 +1911,7 @@ const HomePageContent = ({ scrollToSection }) => {
                 </div>
               </div>
 
-              <CourseFinder />
+              <details className="studio-more-info pricing-help"><summary><span>不知道怎麼選課？</span><ChevronDown size={20} aria-hidden="true" /></summary><CourseFinder /></details>
             </div>
           </div>
               <div className="bg-neutral-800/50 p-4 rounded-xl text-sm text-gray-400 flex gap-2 items-start">
@@ -2013,9 +2002,40 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
+      <section id="reviews" className="studio-reviews editorial-section">
+        <div className="editorial-shell">
+          <StudioHeading number="03" english="REAL VOICES" title="聽聽學員怎麼說。" description="以下節錄自 Google 商家公開評論，可點連結閱讀完整內容。" />
+          <div className="studio-review-stars" aria-label="五星評論節錄">{[1,2,3,4,5].map((star) => <Star key={star} size={22} fill="currentColor" aria-hidden="true" />)}<span>真實評論 · 在地學員的訓練體驗</span></div>
+          <div className="studio-review-grid grid md:grid-cols-3 gap-6 mb-12">
+            <ReviewCard name="大嘴魚" tag="理解訓練方法"
+              content="讓新手知道為何以及如何而練"
+              source="https://maps.app.goo.gl/DLg7R4qhPn5KZiLP9" />
+            <ReviewCard name="wangyuyun" tag="新手友善與尊重"
+              content="教練對女性學員有充分的協助與尊重，以及新手友善。"
+              source="https://maps.app.goo.gl/mpocbg7jvMqxMJg98" />
+            <ReviewCard name="水豚特務" tag="學會自主訓練"
+              content="也學習到很多自由訓練的技巧跟正確觀念！"
+              source="https://maps.app.goo.gl/jyNFeGhig8yB2fHK9" />
+          </div>
+
+          <div className="text-center">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=B.S+力線體"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="inline-flex items-center gap-2 bg-neutral-900 border border-neutral-700 hover:border-orange-500 text-white px-8 py-4 rounded-xl transition-all hover:-translate-y-1 shadow-lg"
+            >
+              <MapPin size={20} aria-hidden="true" />
+              <span className="font-bold">前往 Google 看更多桃園在地評論</span>
+              <ExternalLink size={18} className="text-gray-400" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section id="team" className="studio-team editorial-section">
         <div className="editorial-shell">
-          <StudioHeading number="05" english="MEET THE COACHES" title="認識 B.S 力線體的 5 位教練" description="從肌力與體能到格鬥教學，依照您的目標、經驗與身體狀況，找到適合的教練。" />
+          <StudioHeading number="04" english="MEET THE COACHES" title="認識 B.S 力線體的 5 位教練" description="從肌力與體能到格鬥教學，依照您的目標、經驗與身體狀況，找到適合的教練。" />
           <div className="studio-coach-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <CoachCard
               name="陳麒舜"
@@ -2192,38 +2212,43 @@ const HomePageContent = ({ scrollToSection }) => {
         </div>
       </section>
 
-      <StudioEditorial posts={BLOG_POSTS} />
+      <StudioStory />
 
-      <section id="reviews" className="studio-reviews editorial-section">
+      <section id="about" className="studio-about editorial-section">
         <div className="editorial-shell">
-          <StudioHeading number="07" english="REAL VOICES" title="聽聽學員怎麼說。" description="以下節錄自 Google 商家公開評論，可點連結閱讀完整內容。" />
-          <div className="studio-review-stars" aria-label="五星評論節錄">{[1,2,3,4,5].map((star) => <Star key={star} size={22} fill="currentColor" aria-hidden="true" />)}<span>真實評論 · 在地學員的訓練體驗</span></div>
-          <div className="studio-review-grid grid md:grid-cols-3 gap-6 mb-12">
-            <ReviewCard name="大嘴魚" tag="理解訓練方法"
-              content="讓新手知道為何以及如何而練"
-              source="https://maps.app.goo.gl/DLg7R4qhPn5KZiLP9" />
-            <ReviewCard name="wangyuyun" tag="新手友善與尊重"
-              content="教練對女性學員有充分的協助與尊重，以及新手友善。"
-              source="https://maps.app.goo.gl/mpocbg7jvMqxMJg98" />
-            <ReviewCard name="水豚特務" tag="學會自主訓練"
-              content="也學習到很多自由訓練的技巧跟正確觀念！"
-              source="https://maps.app.goo.gl/jyNFeGhig8yB2fHK9" />
+          <StudioHeading number="06" english="OUR PHILOSOPHY" title="我們為什麼重視肌力？" description="我們位於桃園市桃園區壽星街（近桃園市政府），由五位專項教練組成團隊，重視教學品質與學員的實際進步，依照不同需求安排訓練。" />
+          <div className="studio-manifesto">
+            <p>「肌力訓練是我們最重視的事情，<strong>我們幫助別人變強壯，</strong>無論年齡都應該要訓練累積肌力財富。」</p>
+            <div><span>B.S 力線體</span><small>STRENGTH FOR LIFE</small></div>
           </div>
 
-          <div className="text-center">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=B.S+力線體"
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center gap-2 bg-neutral-900 border border-neutral-700 hover:border-orange-500 text-white px-8 py-4 rounded-xl transition-all hover:-translate-y-1 shadow-lg"
-            >
-              <MapPin size={20} aria-hidden="true" />
-              <span className="font-bold">前往 Google 看更多桃園在地評論</span>
-              <ExternalLink size={18} className="text-gray-400" />
-            </a>
+          <details className="studio-more-info about-more">
+            <summary><span>認識我們的訓練專業</span><ChevronDown size={20} aria-hidden="true" /></summary>
+          <div className="studio-about-grid grid md:grid-cols-3 gap-8 mt-12">
+            <FeatureCard
+              image="/Pistol Squat.jpg"
+              title="肌力與體能專業"
+              description="我們不只追求體態線條，更重視身體的實質強壯。透過科學化的壓力刺激（訓練），有助於提升肌力與動作能力，支持日常活動與運動表現；課程會依照每個人的狀況調整。"
+              altText="桃園肌力訓練與體能專業教學"
+            />
+            <FeatureCard
+              image="/fight.webp"
+              title="桃園格鬥與防身"
+              description="結合散打、泰拳與綜合格鬥（MMA）元素，提供高強度的體能訓練與實用的防身技巧。不僅能釋放壓力，更能訓練反應速度與協調性。"
+              altText="桃園散打泰拳MMA格鬥教學"
+            />
+            <FeatureCard
+              image="/oldtraning.webp"
+              title="全年齡層與銀髮族教學"
+              description="從兒童體適能到銀髮族抗老化訓練。我們深知不同年齡層的需求，提供安全且循序漸進的指導，讓運動成為全家人的健康習慣。"
+              altText="桃園銀髮族抗老化肌力訓練"
+            />
           </div>
+          </details>
         </div>
       </section>
+
+      <StudioEditorial posts={BLOG_POSTS} />
 
       <section id="faq" className="studio-faq editorial-section">
         <div className="container mx-auto px-4 max-w-4xl">
@@ -2393,6 +2418,8 @@ const HomePageContent = ({ scrollToSection }) => {
               </p>
             </div>
 
+            <details className="studio-more-info parking-more">
+              <summary><span>Times 仁愛路／全方位文中站 · 停車場導航與步行圖</span><ChevronDown size={20} aria-hidden="true" /></summary>
             <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-6 items-start">
               <div className="space-y-4">
                 <article className="bg-neutral-900 rounded-2xl border border-orange-500/30 p-6 shadow-xl">
@@ -2494,6 +2521,7 @@ const HomePageContent = ({ scrollToSection }) => {
                 </figcaption>
               </figure>
             </div>
+            </details>
           </div>
         </div>
       </section>
@@ -2652,13 +2680,14 @@ const CoachCard = ({
   altText,
 }) => (
   <div
-    className={`bg-neutral-800 rounded-2xl overflow-hidden border transition-all hover:shadow-xl group flex flex-col h-full ${
+    className={`coach-card bg-neutral-800 rounded-2xl overflow-hidden border transition-all hover:shadow-xl group flex flex-col h-full ${
       isSpecial
         ? "border-orange-500 shadow-orange-500/20 shadow-lg transform hover:-translate-y-2"
         : "border-neutral-700/50 hover:border-orange-500/30"
     }`}
   >
-    <div className="coach-portrait h-64 md:h-[30rem] overflow-hidden relative bg-neutral-700 shrink-0">
+    <div className="coach-portrait">
+      <div className="coach-profile-photo">
       <img
         src={image}
         alt={altText}
@@ -2671,25 +2700,21 @@ const CoachCard = ({
           e.target.src = "https://via.placeholder.com/800x600?text=Coach+Image";
         }}
       />
-      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-neutral-900 via-neutral-900/70 to-transparent p-6 pt-20">
-        <h3 className="text-3xl font-bold text-white mb-1">{name}</h3>
-        <p className="text-orange-500 font-medium text-lg">{title}</p>
+      </div>
+      <div className="coach-profile-heading">
+        <h3>{name}</h3>
+        <p className="coach-profile-title">{title}</p>
+        {certifications?.[0] && <p className="coach-highlight">{certifications[0]}</p>}
       </div>
     </div>
 
-    <div className="p-6 flex-grow flex flex-col gap-6 relative">
-      {isSpecial && (
-        <div className="flex items-center gap-2 mb-2">
-          <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-          </span>
-          <span className="text-red-500 font-bold tracking-wider text-sm">
-            想練 MMA ?
-          </span>
-        </div>
-      )}
-
+    <div className="coach-card-body">
+      <details className="coach-credentials">
+        <summary className="cursor-pointer text-orange-400 font-semibold list-none flex items-center justify-between gap-2">
+          <span className="coach-expand">查看專長與完整資歷</span><span className="coach-collapse">收合教練介紹</span>
+          <ChevronDown size={18} aria-hidden="true" />
+        </summary>
+        <div className="coach-credentials-body space-y-5">
       {/* 專長區塊 */}
       <div className="flex-grow">
         <h4 className="flex items-center gap-2 font-bold text-white mb-3">
@@ -2708,18 +2733,6 @@ const CoachCard = ({
       </div>
 
 
-      <div className="coach-representative">
-        <h4 className="font-bold text-white mb-2">代表證照</h4>
-        <ul className="list-disc list-inside text-sm text-gray-300 space-y-1">
-          {(certifications || []).slice(0, 3).map((cert) => <li key={cert}>{cert}</li>)}
-        </ul>
-      </div>
-      <details className="coach-credentials">
-        <summary className="cursor-pointer text-orange-400 font-semibold py-3 list-none flex items-center justify-between gap-2">
-          <span className="coach-expand">展開完整資歷</span><span className="coach-collapse">收合完整資歷</span>
-          <ChevronDown size={18} aria-hidden="true" />
-        </summary>
-        <div className="coach-credentials-body space-y-6 pt-4 md:pt-0">
       {/* 證照區塊 */}
       {certifications && certifications.length > 0 && (
         <div>
@@ -2765,10 +2778,7 @@ const CoachCard = ({
       )}
 
 
-        </div>
-      </details>
-      <div className="pt-4 border-t border-neutral-700 mt-auto shrink-0">
-        {!customAction && <a href={`https://line.me/ti/p/~${lineId && !lineId.includes("歡迎") ? lineId : "rockon12319"}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white py-3 px-4 rounded-xl font-bold mb-4"><MessageCircle size={18} aria-hidden="true" /> 預約 {name} 教練</a>}
+        <div className="coach-contact-info">
         <div className="flex justify-between items-center text-sm mb-2">
           <span className="text-gray-500">LINE ID</span>
           <span className="text-white font-mono bg-neutral-900 px-2 py-1 rounded select-all text-xs md:text-sm">
@@ -2786,8 +2796,13 @@ const CoachCard = ({
             </a>
           </div>
         )}
+        </div>
+        </div>
+      </details>
+      <div className="coach-booking">
+        {!customAction && <a href={`https://line.me/ti/p/~${lineId && !lineId.includes("歡迎") ? lineId : "rockon12319"}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-green-700 hover:bg-green-800 text-white py-2.5 px-4 rounded-xl font-bold"><MessageCircle size={18} aria-hidden="true" /> 預約 {name} 教練</a>}
         {customAction && (
-          <div className="mt-4">
+          <div>
             <a
               href={customAction.url}
               target="_blank"
