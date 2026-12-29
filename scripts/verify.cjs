@@ -92,6 +92,38 @@ for (const post of BLOG_POSTS) {
   assert(config.redirects.some((r) => r.has[0].key === "article" && r.has[0].value === String(post.id) && r.destination === route && r.permanent));
 }
 const home = doc("/");
+assert.equal(home.querySelectorAll("h1").length, 1);
+assert(home.querySelector("#home h1").textContent.includes("私人教練與小班團課"));
+assert(home.querySelector('#home a[href="https://line.me/ti/p/~rockon12319"]'));
+assert(home.querySelector('#home a[href="/#schedule"]'));
+assert(home.querySelector('#home a[href="/#location"]'));
+assert(home.querySelector('#home img[src="/yoyi.jpg"][alt]'));
+const story = home.querySelector("#studio-story");
+assert.equal(story.querySelectorAll("[data-story-step]").length, 3);
+for (const href of ["/articles/taoyuan-beginner-group-strength-training", "/articles/strength-training-everyday-life-taoyuan", "/articles/senior-personal-strength-training"]) {
+  assert(story.querySelector(`a[href="${href}"]`), href);
+}
+for (const img of story.querySelectorAll(".story-inline-photo img")) {
+  assert(img.alt.length > 0);
+  assert(fs.existsSync(path.join(root, "public", img.getAttribute("src"))));
+}
+assert(!story.classList.contains("story-enhanced"), "Static/no-JS story should remain readable");
+assert.equal(home.querySelectorAll("#start-here .studio-path-card").length, 3);
+assert(home.querySelector("#private-training"));
+assert(home.querySelector("#weekly-schedule"));
+assert.equal(home.querySelectorAll(".course-finder-options button").length, 3);
+assert(home.querySelector('.course-finder-options button[aria-pressed="true"]'));
+assert.equal(home.querySelectorAll("#training-notes .studio-editorial-card").length, 3);
+assert(!home.querySelector('script[src*="cdn.tailwindcss.com"]'), "Compiled local stylesheet must not depend on a runtime CDN");
+for (const post of BLOG_POSTS) {
+  const relatedLinks = [...doc(articlePath(post.id)).querySelectorAll(".related-reads-grid a")];
+  assert.equal(relatedLinks.length, 3);
+  assert(relatedLinks.every((link) => link.getAttribute("href") !== articlePath(post.id)));
+  assert(relatedLinks.every((link) => resolvePage(link.getAttribute("href")).view === "post"));
+}
+assert(doc(articlePath(5)).querySelector(`.related-reads-grid a[href="${articlePath(25)}"]`));
+
+
 const expectedCoaches = {
   星期一: ["阿瑋教練"], 星期二: ["阿瑋教練"], 星期三: ["阿瑋教練"],
   星期四: ["麒舜教練", "麒舜教練"], 星期六: ["承諺教練"], 星期日: ["麒舜教練", "張立教練"],
