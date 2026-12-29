@@ -24,8 +24,22 @@ export default function ArticleLibrary({ posts }) {
     <header className="library-heading">
       <p className="library-eyebrow">B.S 力線體・教練的訓練筆記</p>
       <h1>找到適合自己的<br className="sm:hidden" />肌力訓練起點</h1>
-      <p>先選您關心的主題。想陪長輩動起來、第一次上課，或想先看上課影片，都可以從這裡開始。</p>
+      <p>從新手、長者到運動表現，找到教練的實用觀念與真實上課影片。</p>
     </header>
+
+    <section className="library-controls" aria-labelledby="topic-heading">
+      <h2 id="topic-heading">找文章</h2>
+      <label className="library-search"><Search size={21} aria-hidden="true" /><span className="sr-only">搜尋文章、教練或主題</span>
+        <input type="search" placeholder="搜尋教練、怪獸訓練、主題…" value={query}
+          onChange={(event) => { setQuery(event.target.value); setLimit(8); }} />
+      </label>
+      <div className="topic-grid">
+        {TOPICS.map((item) => <button key={item.id} type="button" aria-pressed={topic === item.id}
+          onClick={() => { setTopic(item.id); setLimit(8); }}>
+          <span>{item.label} <small>{posts.filter((p) => matchesTopic(p, item.id)).length}</small></span>
+        </button>)}
+      </div>
+    </section>
 
     {!isFiltered && featured && <section className="daily-feature" aria-label="每日精選文章" data-daily-id={dailyId || "pending"}>
       <a href={articlePath(featured.id)} className="daily-picture" tabIndex={-1} aria-hidden="true">
@@ -33,28 +47,13 @@ export default function ArticleLibrary({ posts }) {
       </a>
       <div className="daily-copy">
         <p className="library-eyebrow"><Sparkles size={18} aria-hidden="true" /> {dailyId ? "每日精選" : "精選推薦"}</p>
-        <p className="article-byline">{featured.author} · {featured.category}</p>
+        <p className="article-byline">{featured.author} · {featured.category}{featured.videoId ? " · 附影片" : ""}</p>
         <h2><a href={articlePath(featured.id)}>{featured.title}</a></h2>
         <p>{featured.excerpt}</p>
         <a className="article-read-link" href={articlePath(featured.id)}>閱讀這篇文章 <ArrowRight size={18} aria-hidden="true" /></a>
-        <span className="daily-note">依台灣日期每日換一篇，慢慢認識訓練。</span>
+        <span className="daily-note">每日一篇・依台灣日期更新</span>
       </div>
     </section>}
-
-    <section className="library-controls" aria-labelledby="topic-heading">
-      <h2 id="topic-heading">您想了解什麼？</h2>
-      <div className="topic-grid">
-        {TOPICS.map((item) => <button key={item.id} type="button" aria-pressed={topic === item.id}
-          onClick={() => { setTopic(item.id); setLimit(8); }}>
-          <span>{item.label} <small>{posts.filter((p) => matchesTopic(p, item.id)).length} 篇</small></span>
-          <span className="topic-description">{item.description}</span>
-        </button>)}
-      </div>
-      <label className="library-search"><Search size={21} aria-hidden="true" /><span className="sr-only">搜尋文章、教練或主題</span>
-        <input type="search" placeholder="例如：格鬥、肌力訓練、長者訓練" value={query}
-          onChange={(event) => { setQuery(event.target.value); setLimit(8); }} />
-      </label>
-    </section>
 
     <div className="library-results-heading"><h2>{isFiltered ? "符合條件的文章" : "最新文章"}</h2>
       <p role="status" aria-live="polite">共 {filtered.length} 篇{filtered.length > limit ? `，目前顯示 ${limit} 篇` : ""}</p>
@@ -62,10 +61,10 @@ export default function ArticleLibrary({ posts }) {
     <div className="article-grid">
       {filtered.map((post, index) => <a className="article-tile" key={post.id} href={articlePath(post.id)} hidden={index >= limit}>
         <div className="article-tile-image"><img src={post.image} alt={post.imageAlt || post.title} loading="lazy" decoding="async" className={post.videoId ? "cover-poster" : ""} />
-          {post.videoId && <span className="video-label"><Play size={15} aria-hidden="true" /> 附上課影片</span>}
+          {post.videoId && <span className="video-label"><Play size={14} aria-hidden="true" /> 附影片</span>}
         </div>
-        <div className="article-tile-copy"><p className="article-byline">{post.author} · {post.date}</p><h3>{post.title}</h3><p>{post.excerpt}</p>
-          <span className="article-read-link">{post.videoId ? "閱讀與看影片" : "閱讀全文"} <ArrowRight size={17} aria-hidden="true" /></span>
+        <div className="article-tile-copy"><p className="article-byline">{post.category} · {post.author}</p><h3>{post.title}</h3><p>{post.excerpt}</p>
+          <span className="article-read-link">{post.videoId ? "閱讀與看影片" : "閱讀全文"} <ArrowRight size={17} aria-hidden="true" /><time dateTime={post.date}>{post.date}</time></span>
         </div>
       </a>)}
     </div>
