@@ -190,3 +190,5 @@ section[id] { scroll-margin-top: 6rem; }
 @media (prefers-reduced-motion: reduce) {
   .studio-hero a,.studio-story * { transition: none !important; animation: none !important; }
 }
+/* Avoid a single trailing Chinese character when display copy wraps. */
+.studio-hero-lead,.story-intro h2,.story-chapter h3 { text-wrap: balance; }
